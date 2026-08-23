@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHCP Field Reference · CyberJay</title>
+<!--
+  ==========================================================================
+  DHCP FIELD REFERENCE — single file, offline, searchable
+  ==========================================================================
+  TO ADD A NEW TOPIC (index + search rebuild themselves — don't edit the nav):
+
+    <section class="topic" id="unique-id" data-group="Relay" data-tag="LAB">
+      <div class="topic-head">
+        <span class="eyebrow">Trunking</span>
+        <span class="tag">LAB</span>
+        <h2>My Topic Title</h2>
+      </div>
+      ...content...
+    </section>
+
+  data-group = index heading it sits under (new names created automatically)
+  data-tag   = optional chip shown beside the title
+  ==========================================================================
+-->
+<style>
+:root{
+  --bg:#0b1622; --panel:#101f2f; --panel-2:#152a3d; --line:#1f3b52;
+  --text:#e4edf4; --muted:#8ba3b8; --teal:#2ec4b6; --amber:#ffb703;
+  --red:#ff6b6b; --green:#5bd68a;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+header.top{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#0d1b29,#0b1622);
+  border-bottom:1px solid var(--line);padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+.brand b{color:var(--amber);font-weight:600}
+.searchwrap{flex:1;min-width:220px;position:relative}
+#search{width:100%;padding:9px 12px 9px 34px;border-radius:7px;border:1px solid var(--line);
+  background:#0a1420;color:var(--text);font-family:var(--mono);font-size:13.5px;outline:none}
+#search:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(46,196,182,.18)}
+.searchwrap::before{content:"⌕";position:absolute;left:12px;top:7px;color:var(--muted);font-size:16px}
+#count{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
+#menubtn{display:none;background:var(--panel-2);border:1px solid var(--line);color:var(--text);
+  border-radius:6px;padding:7px 11px;font-family:var(--mono);font-size:13px;cursor:pointer}
+.wrap{display:flex;align-items:flex-start;max-width:1500px;margin:0 auto}
+nav.index{width:290px;flex:0 0 290px;position:sticky;top:57px;height:calc(100vh - 57px);
+  overflow-y:auto;border-right:1px solid var(--line);padding:18px 10px 60px 18px}
+nav.index h4{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--amber);margin:20px 0 7px;padding-left:4px}
+nav.index h4:first-child{margin-top:0}
+nav.index a{display:block;color:var(--muted);text-decoration:none;font-size:13.4px;padding:4px 8px;
+  border-radius:5px;border-left:2px solid transparent;line-height:1.4}
+nav.index a:hover{color:var(--text);background:var(--panel-2)}
+nav.index a.active{color:var(--teal);border-left-color:var(--teal);background:rgba(46,196,182,.07)}
+main{flex:1;min-width:0;padding:26px 30px 120px}
+.hero{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:22px 24px;margin-bottom:26px}
+.hero h1{margin:0 0 6px;font-size:27px;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--muted);max-width:78ch}
+.hero .kbd{font-family:var(--mono);font-size:12px;background:#0a1420;border:1px solid var(--line);
+  border-radius:4px;padding:1px 6px;color:var(--teal)}
+section.topic{border:1px solid var(--line);background:var(--panel);border-radius:11px;
+  padding:20px 24px 22px;margin-bottom:18px;scroll-margin-top:72px}
+.topic-head{border-bottom:1px solid var(--line);padding-bottom:11px;margin-bottom:15px}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--amber);
+  border:1px solid rgba(255,183,3,.4);border-radius:4px;padding:1px 6px;margin-left:8px}
+.topic h2{margin:6px 0 0;font-size:20.5px;letter-spacing:-.01em}
+.topic h3{font-size:15px;margin:20px 0 7px;color:var(--teal);font-family:var(--mono);letter-spacing:.03em;text-transform:uppercase}
+.topic p{margin:9px 0}
+.topic ul,.topic ol{margin:9px 0;padding-left:22px}
+.topic li{margin:5px 0}
+code{font-family:var(--mono);font-size:.9em;background:#0a1420;border:1px solid var(--line);
+  border-radius:4px;padding:1px 5px;color:var(--teal)}
+pre.cli{background:#080f18;border:1px solid var(--line);border-left:3px solid var(--teal);
+  border-radius:7px;padding:13px 15px;overflow-x:auto;font-family:var(--mono);font-size:13px;
+  line-height:1.55;color:#cfe3f0;margin:12px 0}
+pre.cli b{color:var(--amber);font-weight:600}
+pre.cli i{color:var(--muted);font-style:normal}
+pre.cli u{color:var(--green);text-decoration:none}
+.human{background:rgba(255,183,3,.06);border:1px solid rgba(255,183,3,.28);border-radius:8px;padding:12px 16px;margin:14px 0}
+.human::before{content:"IN HUMAN TERMS";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--amber);margin-bottom:5px}
+.human p{margin:5px 0}
+.note{background:rgba(46,196,182,.06);border:1px solid rgba(46,196,182,.28);border-radius:8px;padding:12px 16px;margin:14px 0}
+.note::before{content:"FIELD NOTE";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--teal);margin-bottom:5px}
+.warn{background:rgba(255,107,107,.07);border:1px solid rgba(255,107,107,.3);border-radius:8px;padding:12px 16px;margin:14px 0}
+.warn::before{content:"WATCH OUT";display:block;font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--red);margin-bottom:5px}
+.tbl{width:100%;overflow-x:auto;margin:13px 0}
+table{border-collapse:collapse;width:100%;font-size:13.6px;min-width:520px}
+th{background:var(--panel-2);color:var(--amber);font-family:var(--mono);font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;text-align:left;padding:9px 11px;border:1px solid var(--line)}
+td{padding:8px 11px;border:1px solid var(--line);vertical-align:top}
+td:first-child{font-family:var(--mono);color:var(--teal);white-space:nowrap}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
+figure{margin:16px 0;border:1px solid var(--line);background:#08121c;border-radius:9px;padding:14px}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:9px;text-align:center}
+ol.steps{list-style:none;padding-left:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding-left:42px;margin:12px 0;border-left:1px solid var(--line);padding-bottom:4px}
+ol.steps>li::before{content:counter(s,decimal-leading-zero);position:absolute;left:-15px;top:0;
+  background:var(--panel-2);border:1px solid var(--teal);color:var(--teal);font-family:var(--mono);
+  font-size:11px;border-radius:5px;padding:2px 6px}
+ol.steps b{color:var(--amber)}
+mark{background:rgba(255,183,3,.32);color:#fff;border-radius:2px;padding:0 2px}
+.hidden{display:none!important}
+#empty{display:none;text-align:center;color:var(--muted);font-family:var(--mono);padding:60px 0}
+@media(max-width:900px){
+  #menubtn{display:block}
+  nav.index{position:fixed;left:0;top:57px;background:var(--panel);width:280px;flex-basis:280px;z-index:40;
+    transform:translateX(-102%);transition:transform .2s ease}
+  nav.index.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.6)}
+  main{padding:18px 15px 100px}
+  .hero h1{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <button id="menubtn" aria-label="Toggle index">☰</button>
+  <div class="brand">CyberJay <b>·</b> DHCP</div>
+  <div class="searchwrap"><input id="search" placeholder="Search  (press / )  e.g. DORA, helper-address, giaddr, option 82, snooping, lease, APIPA" autocomplete="off"></div>
+  <div id="count"></div>
+</header>
+
+<div class="wrap">
+  <nav class="index" id="nav"></nav>
+  <main>
+
+    <div class="hero">
+      <h1>DHCP — Dynamic Host Configuration Protocol</h1>
+      <p>A host boots with no identity and shouts into the dark. Four packets later it has an address, a mask, a gateway and a DNS server — on a lease with a clock running. This guide covers the exchange, the options carried inside it, the router that forwards it across subnets, and every way it fails in the field. Press <span class="kbd">/</span> to search.</p>
+    </div>
+
+    <!-- ==================== CONTENT ==================== -->
+
+    <!-- ---------- GROUP: Foundations ---------- -->
+
+    <section class="topic" id="what-is-dhcp" data-group="Foundations" data-tag="CONCEPT">
+  <div class="topic-head"><span class="eyebrow">Foundations</span><span class="tag">CONCEPT</span>
+    <h2>What DHCP Is</h2></div>
+<p><b>DHCP (Dynamic Host Configuration Protocol)</b> is a client/server protocol defined in <b>RFC 2131</b> that hands a booting host its entire IP identity automatically. Rather than an engineer typing four values into every machine, a central server keeps a <b>pool</b> of addresses and leases them out on demand.</p>
+<h3>What the server hands over</h3>
+<ul>
+<li><b>IP address</b> — the host's identity on this subnet, leased not owned.</li>
+<li><b>Subnet mask</b> — how much of that address is network, so the host knows who is local.</li>
+<li><b>Default gateway</b> — where to send anything that isn't local.</li>
+<li><b>DNS server(s)</b> — how to turn names into addresses.</li>
+<li><b>Anything else</b> — domain name, TFTP/boot server, WLC address, NTP — carried as <b>DHCP options</b>.</li>
+</ul>
+<div class="human"><p>DHCP is a hotel front desk. You don't buy an apartment in every city you visit (a static IP). You check in, the desk hands you a key to whichever room is free (an address from the pool), tells you where the lifts and the restaurant are (gateway and DNS), and stamps a checkout date on it (the lease). When you leave, that room goes straight back on the board for the next guest.</p></div>
+<div class="note"><p>DHCP inherits its packet format from <b>BOOTP</b> (RFC 951), which is why the fields inside a DHCP packet still carry BOOTP names — <code>ciaddr</code>, <code>yiaddr</code>, <code>siaddr</code>, <code>giaddr</code>, <code>chaddr</code>. That heritage is also why a relay agent is still called an <b>IP helper</b>.</p></div>
+</section>
+
+    <section class="topic" id="ports-and-addressing" data-group="Foundations" data-tag="PROTOCOL">
+  <div class="topic-head"><span class="eyebrow">Foundations</span><span class="tag">PROTOCOL</span>
+    <h2>Ports, Broadcasts and the Chicken-and-Egg Problem</h2></div>
+<p>DHCP runs over <b>UDP</b>. The client has no address yet, so the first packet cannot be addressed to anyone in particular and cannot come from anywhere in particular.</p>
+<div class="tbl"><table><thead><tr><th>Element</th><th>Value</th><th>Why</th></tr></thead><tbody>
+<tr><td>Client port</td><td><b>UDP 68</b></td><td>Where the client listens for Offers and Acks.</td></tr>
+<tr><td>Server port</td><td><b>UDP 67</b></td><td>Where servers and relay agents listen.</td></tr>
+<tr><td>Source IP (Discover)</td><td><b>0.0.0.0</b></td><td>The client genuinely has no address yet.</td></tr>
+<tr><td>Destination IP (Discover)</td><td><b>255.255.255.255</b></td><td>Limited broadcast — never forwarded by a router.</td></tr>
+<tr><td>Destination MAC</td><td><b>ffff.ffff.ffff</b></td><td>Layer 2 broadcast, flooded to every port in the VLAN.</td></tr>
+<tr><td>Transport</td><td>UDP, connectionless</td><td>You can't build a TCP session without an address.</td></tr>
+</tbody></table></div>
+<pre class="cli"><i>How the first frame actually looks on the wire</i>
+Ethernet  src <u>50:9a:4c:c5:c3:ad</u> (client MAC)   dst <u>ff:ff:ff:ff:ff:ff</u>
+IPv4      src <u>0.0.0.0</u>                         dst <u>255.255.255.255</u>
+UDP       src port <u>68</u>                         dst port <u>67</u>
+DHCP      Message type: <b>DHCPDISCOVER</b> (option 53 = 1)
+          chaddr: 509a.4cc5.c3ad   xid: 0x3d1e5f22</pre>
+<div class="human"><p>Standing in an unfamiliar airport with a dead phone and no idea where you are. You can't call anyone specific — you don't have a number and don't know theirs. All you can do is shout across the arrivals hall and hope somebody whose job it is to answer, answers.</p></div>
+<div class="warn"><p>Because <code>255.255.255.255</code> is a <b>limited broadcast</b>, a router will <b>never</b> forward it. That single fact is the reason the entire <b>DHCP relay / <code>ip helper-address</code></b> chapter exists.</p></div>
+</section>
+
+    <section class="topic" id="static-vs-dynamic" data-group="Foundations" data-tag="DESIGN">
+  <div class="topic-head"><span class="eyebrow">Foundations</span><span class="tag">DESIGN</span>
+    <h2>Who Gets DHCP, Who Gets Static</h2></div>
+<p>Not every device should lease its address. The rule is about <b>who needs to be found</b> versus <b>who only needs to find others</b>.</p>
+<div class="tbl"><table><thead><tr><th>Device</th><th>Strategy</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Desktops, laptops, phones</td><td><b>DHCP client</b></td><td>They exist in huge numbers and only initiate outbound sessions. Nobody dials <i>in</i> to them, so a changing address costs nothing.</td></tr>
+<tr><td>Printers, cameras, APs</td><td><b>DHCP reservation</b></td><td>Central management, but the address must stay put. Reserve by MAC rather than typing it locally.</td></tr>
+<tr><td>Servers</td><td><b>Static</b></td><td>Clients and DNS records point <i>at</i> them. The address is part of the service.</td></tr>
+<tr><td>Routers, switches, firewalls</td><td><b>Static</b></td><td>Infrastructure anchors. They must never depend on another box being up to have an identity — including the DHCP server itself.</td></tr>
+<tr><td>SOHO / branch WAN interface</td><td><b>DHCP client</b> (exception)</td><td>The ISP assigns the public address; buying a static block isn't worth it if nothing is published inbound.</td></tr>
+</tbody></table></div>
+<div class="note"><p>Circular-dependency test: <b>if the DHCP server reboots, can this device still come up and do its job?</b> If the answer must be yes, configure it statically.</p></div>
+</section>
+
+    <section class="topic" id="dhcp-benefits" data-group="Foundations" data-tag="WHY">
+  <div class="topic-head"><span class="eyebrow">Foundations</span><span class="tag">WHY</span>
+    <h2>What DHCP Actually Buys You</h2></div>
+<ul>
+<li><b>Administrative scale</b> — one pool serves a thousand hosts. Manual addressing does not survive contact with a real campus.</li>
+<li><b>No duplicate addresses</b> — the server tracks every lease, so two machines can't be handed the same IP by mistake.</li>
+<li><b>Fewer typos</b> — a mistyped mask or gateway is one of the most common "the network is down" tickets, and DHCP removes the keyboard from the loop.</li>
+<li><b>Mobility</b> — a laptop that moves floors, buildings or SSIDs gets correct parameters for wherever it lands, automatically.</li>
+<li><b>Extensibility</b> — DNS, domain name, NTP, TFTP boot server, WLC address and vendor-specific data all ride along as options.</li>
+<li><b>Central policy change</b> — swapping a DNS server means editing one pool, not touching every host.</li>
+<li><b>Reach beyond the subnet</b> — a relay agent lets one server address dozens of subnets, so you don't need a server per VLAN.</li>
+</ul>
+<div class="human"><p>The difference between issuing every new employee a hand-written badge at their desk versus a badge printer at reception that already knows the building layout. Same outcome, one of them scales past twenty people.</p></div>
+</section>
+
+    <!-- ---------- GROUP: The DORA Exchange ---------- -->
+
+    <section class="topic" id="dora" data-group="The DORA Exchange" data-tag="CORE">
+  <div class="topic-head"><span class="eyebrow">The DORA Exchange</span><span class="tag">CORE</span>
+    <h2>DORA — The Four-Packet Handshake</h2></div>
+<p>When a client attaches to a segment it negotiates its lease in four messages: <b>D</b>iscover, <b>O</b>ffer, <b>R</b>equest, <b>A</b>cknowledge. Two of them come from the client, two from the server, and <b>three of the four are broadcasts</b>.</p>
+<figure><svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="70" y="14" width="150" height="38" rx="6" fill="#152a3d" stroke="#2ec4b6" stroke-width="1.7"/>
+<text x="145" y="32" fill="#2ec4b6" font-size="11" font-weight="bold" text-anchor="middle">CLIENT · PC1</text>
+<text x="145" y="46" fill="#8ba3b8" font-size="8.5" text-anchor="middle">no IP · UDP 68</text>
+<rect x="540" y="14" width="150" height="38" rx="6" fill="#152a3d" stroke="#ffb703" stroke-width="1.7"/>
+<text x="615" y="32" fill="#ffb703" font-size="11" font-weight="bold" text-anchor="middle">DHCP SERVER</text>
+<text x="615" y="46" fill="#8ba3b8" font-size="8.5" text-anchor="middle">10.10.20.10 · UDP 67</text>
+<line x1="145" y1="52" x2="145" y2="440" stroke="#1f3b52" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="615" y1="52" x2="615" y2="440" stroke="#1f3b52" stroke-width="1.3" stroke-dasharray="5 4"/>
+<defs>
+<marker id="ar-t" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#2ec4b6"/></marker>
+<marker id="ar-a" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#ffb703"/></marker>
+</defs>
+<line x1="145" y1="92" x2="608" y2="92" stroke="#2ec4b6" stroke-width="2" marker-end="url(#ar-t)"/>
+<text x="376" y="84" fill="#2ec4b6" font-size="11" font-weight="bold" text-anchor="middle">1 · DHCP DISCOVER</text>
+<text x="376" y="107" fill="#8ba3b8" font-size="8.5" text-anchor="middle">0.0.0.0 → 255.255.255.255 · broadcast · "is anyone out there?"</text>
+<line x1="608" y1="162" x2="152" y2="162" stroke="#ffb703" stroke-width="2" marker-end="url(#ar-a)"/>
+<text x="376" y="154" fill="#ffb703" font-size="11" font-weight="bold" text-anchor="middle">2 · DHCP OFFER</text>
+<text x="376" y="177" fill="#8ba3b8" font-size="8.5" text-anchor="middle">yiaddr 10.10.10.11 + mask, gateway, DNS, lease · server reserves it</text>
+<line x1="145" y1="232" x2="608" y2="232" stroke="#2ec4b6" stroke-width="2" marker-end="url(#ar-t)"/>
+<text x="376" y="224" fill="#2ec4b6" font-size="11" font-weight="bold" text-anchor="middle">3 · DHCP REQUEST</text>
+<text x="376" y="247" fill="#8ba3b8" font-size="8.5" text-anchor="middle">broadcast · opt 50 = requested IP · opt 54 = chosen server ID</text>
+<line x1="608" y1="302" x2="152" y2="302" stroke="#ffb703" stroke-width="2" marker-end="url(#ar-a)"/>
+<text x="376" y="294" fill="#ffb703" font-size="11" font-weight="bold" text-anchor="middle">4 · DHCP ACK</text>
+<text x="376" y="317" fill="#8ba3b8" font-size="8.5" text-anchor="middle">lease committed · timers start · binding written to the server</text>
+<rect x="60" y="340" width="640" height="46" rx="7" fill="#5bd68a" fill-opacity="0.06" stroke="#5bd68a" stroke-width="1.3"/>
+<text x="380" y="359" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">CLIENT NOW BOUND — 10.10.10.11/24 · gw 10.10.10.1 · dns 10.10.20.10</text>
+<text x="380" y="376" fill="#8ba3b8" font-size="8.5" text-anchor="middle">it sends a gratuitous ARP for its new address to check nobody else is using it</text>
+<rect x="60" y="400" width="640" height="52" rx="7" fill="none" stroke="#1f3b52" stroke-dasharray="4 3"/>
+<text x="380" y="419" fill="#ffb703" font-size="9.5" text-anchor="middle">WHY REQUEST IS BROADCAST, NOT UNICAST</text>
+<text x="380" y="436" fill="#8ba3b8" font-size="8.5" text-anchor="middle">every other DHCP server on the segment hears the rejection and returns its reserved address to its pool</text>
+</svg><figcaption>DORA · three broadcasts and one reply. Client packets in teal, server packets in amber.</figcaption></figure>
+<h3>Packet by packet</h3>
+<ol class="steps">
+<li><b>DISCOVER</b> (client → broadcast) — the client has nothing. It broadcasts to find any server willing to serve this segment, stamping the packet with a random <b>transaction ID (xid)</b> so it can match the replies.</li>
+<li><b>OFFER</b> (server → client) — the server picks a free address from the pool matching the segment, <b>reserves</b> it, and offers it along with mask, gateway, DNS and lease length. If several servers exist, the client receives several offers.</li>
+<li><b>REQUEST</b> (client → broadcast) — the client picks one offer, usually the first to arrive, and <b>broadcasts</b> its acceptance. Option 54 names the server it chose. Every other server sees its offer declined and releases the address it had held.</li>
+<li><b>ACK</b> (server → client) — the chosen server commits the binding, starts the lease timers and confirms the parameters. Only now is the client's address legally its own.</li>
+</ol>
+<div class="human"><p>Renting a flat in a hot market. You post "anyone got a place?" (Discover). Three landlords reply with keys in hand (Offer). You announce publicly "I'm taking the one on Oak Street" (Request) — said out loud so the other two stop holding their flats for you. The Oak Street landlord signs the lease (Ack).</p></div>
+<div class="warn"><p>Exam trap: <b>DHCP Request is a broadcast</b>, not a unicast — even though the client now knows exactly which server it wants. The broadcast is what frees the other servers' reservations. The only unicast Request in normal life is a <b>lease renewal at T1</b>.</p></div>
+</section>
+
+    <section class="topic" id="message-types" data-group="The DORA Exchange" data-tag="REFERENCE">
+  <div class="topic-head"><span class="eyebrow">The DORA Exchange</span><span class="tag">REFERENCE</span>
+    <h2>All Eight Message Types — Beyond DORA</h2></div>
+<p>DORA is the happy path. RFC 2131 defines eight message types, carried in <b>option 53</b>, and the other four are exactly what you see when things go wrong.</p>
+<div class="tbl"><table><thead><tr><th>Opt 53</th><th>Message</th><th>Sent by</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>1</td><td><b>DISCOVER</b></td><td>Client</td><td>Looking for any server.</td></tr>
+<tr><td>2</td><td><b>OFFER</b></td><td>Server</td><td>Here is an address you may have.</td></tr>
+<tr><td>3</td><td><b>REQUEST</b></td><td>Client</td><td>I accept that one / please renew mine.</td></tr>
+<tr><td>4</td><td><b>DECLINE</b></td><td>Client</td><td>That address is already in use — my ARP probe got an answer.</td></tr>
+<tr><td>5</td><td><b>ACK</b></td><td>Server</td><td>Confirmed, lease committed.</td></tr>
+<tr><td>6</td><td><b>NAK</b></td><td>Server</td><td>No. Usually "you moved subnets, that address is wrong here."</td></tr>
+<tr><td>7</td><td><b>RELEASE</b></td><td>Client</td><td>Done with it — <code>ipconfig /release</code>. Unicast to the server.</td></tr>
+<tr><td>8</td><td><b>INFORM</b></td><td>Client</td><td>I already have a static IP, just send me DNS/domain options.</td></tr>
+</tbody></table></div>
+<div class="note"><p><b>NAK is the one you'll actually meet.</b> Take a laptop from the VLAN 10 wired dock to VLAN 20 wireless without rebooting: it wakes up and Requests its old 10.10.10.x address. The server sees the request arriving from the wrong subnet and answers <b>NAK</b>. The client dumps the address and restarts DORA from scratch.</p></div>
+</section>
+
+    <section class="topic" id="packet-fields" data-group="The DORA Exchange" data-tag="PACKET">
+  <div class="topic-head"><span class="eyebrow">The DORA Exchange</span><span class="tag">PACKET</span>
+    <h2>Inside the Packet — The Fields That Matter</h2></div>
+<p>Five BOOTP-era fields explain nearly every DHCP behaviour, including relay. Worth knowing by name because Wireshark labels them exactly this way.</p>
+<div class="tbl"><table><thead><tr><th>Field</th><th>Name</th><th>What it holds</th></tr></thead><tbody>
+<tr><td>ciaddr</td><td>Client IP</td><td>Filled only when the client <b>already has</b> a valid lease — i.e. during renewal. <code>0.0.0.0</code> in a fresh Discover.</td></tr>
+<tr><td>yiaddr</td><td>"Your" IP</td><td>The address the server is offering/assigning. <b>This is where the leased IP lives.</b></td></tr>
+<tr><td>siaddr</td><td>Server IP</td><td>Next-server for boot/TFTP — not the DHCP server's own address.</td></tr>
+<tr><td>giaddr</td><td>Gateway IP</td><td><b>Stamped by the relay agent</b> with the interface that received the broadcast. Zero when there's no relay. This is how the server picks the right pool.</td></tr>
+<tr><td>chaddr</td><td>Client hardware</td><td>The client's MAC — the identity the server tracks in its binding table.</td></tr>
+<tr><td>xid</td><td>Transaction ID</td><td>Random number tying all four DORA packets into one conversation.</td></tr>
+<tr><td>flags</td><td>Broadcast bit</td><td>If set, the client is asking for replies to be broadcast because it can't yet receive unicast.</td></tr>
+</tbody></table></div>
+<pre class="cli"><i>Wireshark view of an OFFER — the fields in order</i>
+Bootstrap Protocol (Offer)
+    Message type: Boot Reply (2)
+    Transaction ID: 0x3d1e5f22
+    Client IP address (ciaddr):  0.0.0.0        <i>client has nothing yet</i>
+    <u>Your (client) IP address (yiaddr): 10.10.10.11</u>   <i>&lt;- the address being offered</i>
+    Next server IP address (siaddr): 0.0.0.0
+    <u>Relay agent IP address (giaddr): 0.0.0.0</u>          <i>&lt;- no relay in the path</i>
+    Client MAC address (chaddr): 509a.4cc5.c3ad
+    Option (53) DHCP Message Type: Offer
+    Option (54) DHCP Server Identifier: 10.10.20.10
+    Option (51) IP Address Lease Time: 86400
+    Option  (1) Subnet Mask: 255.255.255.0
+    Option  (3) Router: 10.10.10.1
+    Option  (6) Domain Name Server: 10.10.20.10</pre>
+<div class="note"><p>Troubleshooting shortcut: in any capture, <b><code>yiaddr</code> answers "what did it get"</b> and <b><code>giaddr</code> answers "which subnet did the server think it came from"</b>. A relay problem is almost always a wrong or zero <code>giaddr</code>.</p></div>
+</section>
+
+    <section class="topic" id="dhcp-options" data-group="The DORA Exchange" data-tag="OPTIONS">
+  <div class="topic-head"><span class="eyebrow">The DORA Exchange</span><span class="tag">OPTIONS</span>
+    <h2>DHCP Options You Will Actually Meet</h2></div>
+<p>Everything beyond the raw address rides in the options field. These are the ones worth memorising.</p>
+<div class="tbl"><table><thead><tr><th>Option</th><th>Name</th><th>Used for</th></tr></thead><tbody>
+<tr><td>1</td><td>Subnet mask</td><td>The mask paired with the leased address.</td></tr>
+<tr><td>3</td><td>Router</td><td>Default gateway. Cisco: <code>default-router</code>.</td></tr>
+<tr><td>6</td><td>Domain name server</td><td>DNS servers. Cisco: <code>dns-server</code>.</td></tr>
+<tr><td>15</td><td>Domain name</td><td>DNS suffix. Cisco: <code>domain-name</code>.</td></tr>
+<tr><td>42</td><td>NTP servers</td><td>Time sources.</td></tr>
+<tr><td>43</td><td>Vendor specific</td><td><b>Lightweight AP → WLC discovery.</b> Classic CCNA wireless item.</td></tr>
+<tr><td>50</td><td>Requested IP</td><td>In a Request: "this is the one I want."</td></tr>
+<tr><td>51</td><td>Lease time</td><td>Duration in seconds. Cisco: <code>lease</code>.</td></tr>
+<tr><td>53</td><td>Message type</td><td>Which of the eight messages this is.</td></tr>
+<tr><td>54</td><td>Server identifier</td><td>Which server the client chose / which server replied.</td></tr>
+<tr><td>55</td><td>Parameter request list</td><td>The client's shopping list of options it wants back.</td></tr>
+<tr><td>66 / 150</td><td>TFTP server</td><td>Boot and config server — <b>IP phones</b>. 66 = name, 150 = IP (Cisco).</td></tr>
+<tr><td>82</td><td>Relay agent info</td><td>Inserted by a relay or a snooping switch to record the originating port.</td></tr>
+</tbody></table></div>
+<pre class="cli"><i>Options on a Cisco IOS pool — the two most-asked-about ones</i>
+R1(config)# <b>ip dhcp pool VOICE</b>
+R1(dhcp-config)# <b>network 10.10.30.0 255.255.255.0</b>
+R1(dhcp-config)# <b>default-router 10.10.30.1</b>
+R1(dhcp-config)# <b>option 150 ip 10.10.20.25</b>     <i>TFTP server for IP phones</i>
+R1(dhcp-config)# <b>domain-name cyberjay.lab</b>
+!
+R1(config)# <b>ip dhcp pool AP_POOL</b>
+R1(dhcp-config)# <b>option 43 hex f104.0a0a.140f</b>   <i>WLC 10.10.20.15 for lightweight APs</i></pre>
+<div class="human"><p>Options are the welcome pack that comes with the room key. The key alone gets you in the door; the pack tells you the wifi password, where breakfast is, and which number to dial for the front desk.</p></div>
+<div class="note"><p><b>Decoding option 43 hex:</b> <code>f1</code> = the Cisco WLC sub-option, <code>04</code> = length in bytes (one WLC address), then the address itself in hex — <code>0a0a.140f</code> = <b>10.10.20.15</b>.</p></div>
+</section>
+
+    <section class="topic" id="lease-timers" data-group="The DORA Exchange" data-tag="TIMERS">
+  <div class="topic-head"><span class="eyebrow">The DORA Exchange</span><span class="tag">TIMERS</span>
+    <h2>Lease Timers — T1, T2 and Expiry</h2></div>
+<p>A lease is a countdown, and the client tries twice to extend it before it loses the address. Both attempts are <b>Requests</b> — no Discover, no Offer.</p>
+<figure><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<text x="380" y="22" fill="#8ba3b8" font-size="10" text-anchor="middle">LEASE = 86400 s (24 h) · timeline of one lease lifetime</text>
+<rect x="50" y="44" width="330" height="30" rx="4" fill="#5bd68a" fill-opacity="0.13" stroke="#5bd68a" stroke-width="1.4"/>
+<rect x="380" y="44" width="248" height="30" rx="0" fill="#ffb703" fill-opacity="0.13" stroke="#ffb703" stroke-width="1.4"/>
+<rect x="628" y="44" width="82" height="30" rx="4" fill="#ff6b6b" fill-opacity="0.13" stroke="#ff6b6b" stroke-width="1.4"/>
+<text x="215" y="64" fill="#5bd68a" font-size="9.5" text-anchor="middle">BOUND · nothing to do</text>
+<text x="504" y="64" fill="#ffb703" font-size="9.5" text-anchor="middle">RENEWING</text>
+<text x="669" y="64" fill="#ff6b6b" font-size="9" text-anchor="middle">REBINDING</text>
+<line x1="50" y1="88" x2="710" y2="88" stroke="#1f3b52" stroke-width="1.4"/>
+<g stroke="#8ba3b8" stroke-width="1.2"><line x1="50" y1="82" x2="50" y2="94"/><line x1="380" y1="82" x2="380" y2="94"/><line x1="628" y1="82" x2="628" y2="94"/><line x1="710" y1="82" x2="710" y2="94"/></g>
+<text x="50" y="108" fill="#8ba3b8" font-size="9" text-anchor="middle">0%</text>
+<text x="380" y="108" fill="#ffb703" font-size="9" text-anchor="middle">50% · T1</text>
+<text x="628" y="108" fill="#ff6b6b" font-size="9" text-anchor="middle">87.5% · T2</text>
+<text x="705" y="108" fill="#ff6b6b" font-size="9" text-anchor="middle">100%</text>
+<text x="50" y="122" fill="#5bd68a" font-size="8.5" text-anchor="middle">ACK</text>
+<text x="380" y="122" fill="#8ba3b8" font-size="8.5" text-anchor="middle">43200 s</text>
+<text x="628" y="122" fill="#8ba3b8" font-size="8.5" text-anchor="middle">75600 s</text>
+<text x="708" y="122" fill="#8ba3b8" font-size="8.5" text-anchor="middle">86400</text>
+<rect x="240" y="146" width="280" height="60" rx="7" fill="#152a3d" stroke="#ffb703" stroke-width="1.4"/>
+<text x="380" y="166" fill="#ffb703" font-size="10" font-weight="bold" text-anchor="middle">T1 — RENEW (50%)</text>
+<text x="380" y="182" fill="#8ba3b8" font-size="8.5" text-anchor="middle"><tspan fill="#e4edf4" font-weight="bold">UNICAST</tspan> Request straight to the original server</text>
+<text x="380" y="197" fill="#8ba3b8" font-size="8.5" text-anchor="middle">ACK back → clock resets to zero, same address</text>
+<rect x="240" y="218" width="280" height="60" rx="7" fill="#152a3d" stroke="#ff6b6b" stroke-width="1.4"/>
+<text x="380" y="238" fill="#ff6b6b" font-size="10" font-weight="bold" text-anchor="middle">T2 — REBIND (87.5%)</text>
+<text x="380" y="254" fill="#8ba3b8" font-size="8.5" text-anchor="middle">original server never answered — <tspan fill="#e4edf4" font-weight="bold">BROADCAST</tspan> to any server</text>
+<text x="380" y="269" fill="#8ba3b8" font-size="8.5" text-anchor="middle">still nothing at 100% → drop the address, restart DORA</text>
+</svg><figcaption>Renew at half-life to the same server; rebind at 87.5% to anyone; give up at expiry.</figcaption></figure>
+<div class="tbl"><table><thead><tr><th>Timer</th><th>Fires at</th><th>Behaviour</th></tr></thead><tbody>
+<tr><td>T1 — Renewal</td><td><b>50%</b> of lease</td><td>Unicast Request to the server named in option 54. Client keeps using the address throughout.</td></tr>
+<tr><td>T2 — Rebinding</td><td><b>87.5%</b> of lease</td><td>Broadcast Request — any server may answer. The original one is presumed down.</td></tr>
+<tr><td>Expiry</td><td><b>100%</b></td><td>Address released, interface goes down, full DORA restarts. If nothing answers → APIPA.</td></tr>
+</tbody></table></div>
+<pre class="cli">R1(config)# <b>ip dhcp pool 10.10.10.0_Clients</b>
+R1(dhcp-config)# <b>lease 0 8 0</b>            <i>days hours minutes — 8 hours</i>
+R1(dhcp-config)# <b>lease 7</b>                <i>7 days</i>
+R1(dhcp-config)# <b>lease infinite</b>         <i>never expires — use sparingly</i>
+<i>default when you configure nothing at all: 1 day (86400 s)</i></pre>
+<div class="human"><p>A gym membership on auto-renew. Halfway through the month the card gets charged quietly and you never notice (T1). If the payment fails, you get chased harder as the end approaches (T2). Miss it entirely and your fob stops opening the door (expiry).</p></div>
+<div class="note"><p><b>Lease length is a design decision.</b> Guest wifi and conference rooms want short leases (an hour or two) so addresses recycle fast. A stable office floor wants long ones (a week) so a server outage goes unnoticed — with an 8-day lease, clients survive a whole weekend of DHCP downtime.</p></div>
+</section>
+
+    <section class="topic" id="apipa" data-group="The DORA Exchange" data-tag="FAILURE">
+  <div class="topic-head"><span class="eyebrow">The DORA Exchange</span><span class="tag">FAILURE</span>
+    <h2>APIPA — 169.254.x.x Means Nobody Answered</h2></div>
+<p>When DORA times out with no Offer, a host falls back to <b>APIPA</b> (link-local, RFC 3927) and self-assigns from <b>169.254.0.0/16</b> with mask <b>255.255.0.0</b> and <b>no default gateway</b>.</p>
+<pre class="cli">C:\&gt; <b>ipconfig</b>
+
+FastEthernet0 Connection:
+   Link-local IPv6 Address.........: FE80::200:CFF:FEA0:A359
+   <u>Autoconfiguration IP Address....: 169.254.163.89</u>   <i>&lt;- self-assigned, DORA failed</i>
+   Subnet Mask.....................: 255.255.0.0
+   <u>Default Gateway.................:</u>                  <i>&lt;- empty. nothing off-subnet works</i></pre>
+<div class="human"><p>A 169.254 address is your phone showing "No Service." The machine shouted, waited, heard nothing, and made up a name for itself so it wouldn't feel completely lost. It can talk to other equally-lost machines on the same wire and nothing else.</p></div>
+<h3>What to check, in order</h3>
+<ol class="steps">
+<li><b>Is the port in the right VLAN?</b> <code>show vlan brief</code>. Wrong VLAN means the Discover reaches the wrong broadcast domain, and no server there answers.</li>
+<li><b>Is PortFast on?</b> Without it, spanning tree holds the port in listening/learning for ~30 s and DORA times out during boot.</li>
+<li><b>Is there a relay?</b> If the server is on another subnet, the interface needs <code>ip helper-address</code>. Missing helper = textbook APIPA.</li>
+<li><b>Is the pool empty?</b> <code>show ip dhcp pool</code> — leased equals total means starvation, either legitimate or an attack.</li>
+<li><b>Is DHCP snooping blocking the reply?</b> An untrusted uplink drops the Offer silently.</li>
+</ol>
+<div class="warn"><p>Two hosts with APIPA addresses <b>can</b> ping each other, which fools people into declaring the switch healthy. Link-local reachability proves Layer 1 and 2 work — it says nothing about whether DHCP does.</p></div>
+</section>
+
+    <!-- ---------- GROUP: IOS DHCP Server ---------- -->
+
+    <section class="topic" id="ios-server-topology" data-group="IOS DHCP Server" data-tag="TOPOLOGY">
+  <div class="topic-head"><span class="eyebrow">IOS DHCP Server</span><span class="tag">TOPOLOGY</span>
+    <h2>Router as the DHCP Server — The Lab</h2></div>
+<p>A Cisco router (or Layer 3 switch) can be a full DHCP server. For a branch or a lab that removes the need for a Windows or Linux box entirely. Here is the topology every config on this page refers to.</p>
+<figure><svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="300" y="14" width="170" height="42" rx="6" fill="#152a3d" stroke="#8ba3b8" stroke-width="1.5"/>
+<text x="385" y="32" fill="#e4edf4" font-size="10" font-weight="bold" text-anchor="middle">DNS SERVER</text>
+<text x="385" y="47" fill="#8ba3b8" font-size="8.5" text-anchor="middle">10.10.20.10</text>
+<line x1="385" y1="56" x2="385" y2="86" stroke="#1f3b52" stroke-width="1.5"/>
+<text x="400" y="75" fill="#8ba3b8" font-size="8">F2/0</text>
+<rect x="305" y="86" width="160" height="40" rx="7" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.6"/>
+<text x="385" y="104" fill="#2ec4b6" font-size="11" font-weight="bold" text-anchor="middle">SW2</text>
+<text x="385" y="118" fill="#8ba3b8" font-size="8" text-anchor="middle">server segment · L2</text>
+<line x1="385" y1="126" x2="385" y2="164" stroke="#1f3b52" stroke-width="1.5"/>
+<text x="400" y="140" fill="#8ba3b8" font-size="8">F1/0</text>
+<text x="400" y="156" fill="#ffb703" font-size="8">10.10.20.1/24 · F1/0</text>
+<rect x="285" y="164" width="200" height="54" rx="8" fill="#ffb703" fill-opacity="0.07" stroke="#ffb703" stroke-width="1.8"/>
+<text x="385" y="185" fill="#ffb703" font-size="12" font-weight="bold" text-anchor="middle">R1</text>
+<text x="385" y="201" fill="#8ba3b8" font-size="8.5" text-anchor="middle">DHCP SERVER · pool 10.10.10.0/24</text>
+<text x="385" y="212" fill="#8ba3b8" font-size="8" text-anchor="middle">routes between both subnets</text>
+<line x1="385" y1="218" x2="385" y2="258" stroke="#1f3b52" stroke-width="1.5"/>
+<text x="400" y="234" fill="#ffb703" font-size="8">10.10.10.1/24 · F0/1</text>
+<text x="400" y="250" fill="#8ba3b8" font-size="8">F1/0</text>
+<rect x="305" y="258" width="160" height="40" rx="7" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.6"/>
+<text x="385" y="276" fill="#2ec4b6" font-size="11" font-weight="bold" text-anchor="middle">SW1</text>
+<text x="385" y="290" fill="#8ba3b8" font-size="8" text-anchor="middle">access segment · L2</text>
+<line x1="345" y1="298" x2="215" y2="342" stroke="#1f3b52" stroke-width="1.4"/>
+<line x1="425" y1="298" x2="555" y2="342" stroke="#1f3b52" stroke-width="1.4"/>
+<text x="245" y="322" fill="#8ba3b8" font-size="8">F2/0</text>
+<text x="500" y="322" fill="#8ba3b8" font-size="8">F3/0</text>
+<rect x="130" y="342" width="170" height="46" rx="6" fill="#152a3d" stroke="#5bd68a" stroke-width="1.5"/>
+<text x="215" y="360" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">PC1</text>
+<text x="215" y="376" fill="#8ba3b8" font-size="8.5" text-anchor="middle">DHCP client → .11</text>
+<rect x="470" y="342" width="170" height="46" rx="6" fill="#152a3d" stroke="#5bd68a" stroke-width="1.5"/>
+<text x="555" y="360" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">PC2</text>
+<text x="555" y="376" fill="#8ba3b8" font-size="8.5" text-anchor="middle">DHCP client → .12</text>
+<rect x="30" y="150" width="230" height="80" rx="7" fill="none" stroke="#1f3b52" stroke-dasharray="4 3"/>
+<text x="145" y="170" fill="#ffb703" font-size="9" text-anchor="middle">EXCLUDED</text>
+<text x="145" y="188" fill="#8ba3b8" font-size="8.5" text-anchor="middle">10.10.10.1 – 10.10.10.10</text>
+<text x="145" y="204" fill="#8ba3b8" font-size="8.5" text-anchor="middle">gateway + statics live here</text>
+<text x="145" y="220" fill="#5bd68a" font-size="8.5" text-anchor="middle">pool starts handing out at .11</text>
+<text x="380" y="410" fill="#8ba3b8" font-size="8.5" text-anchor="middle">no relay needed — R1 is directly attached to the client subnet on F0/1</text>
+</svg><figcaption>R1 serves the 10.10.10.0/24 access segment directly. The DNS server it advertises lives on the far side, in 10.10.20.0/24.</figcaption></figure>
+<div class="note"><p>The server is only reachable because R1 <b>routes between both subnets</b>. Handing a client a DNS address on another subnet is fine — DHCP only needs to deliver the value, the routing table does the rest.</p></div>
+</section>
+
+    <section class="topic" id="ios-server-config" data-group="IOS DHCP Server" data-tag="CONFIG">
+  <div class="topic-head"><span class="eyebrow">IOS DHCP Server</span><span class="tag">CONFIG</span>
+    <h2>Building the Pool</h2></div>
+<pre class="cli">R1(config)# <b>ip dhcp excluded-address 10.10.10.1 10.10.10.10</b>
+R1(config)# <b>ip dhcp pool 10.10.10.0_Clients</b>
+R1(dhcp-config)# <b>network 10.10.10.0 255.255.255.0</b>
+R1(dhcp-config)# <b>default-router 10.10.10.1</b>
+R1(dhcp-config)# <b>dns-server 10.10.20.10</b>
+R1(dhcp-config)# <b>domain-name cyberjay.lab</b>
+R1(dhcp-config)# <b>lease 0 8 0</b>
+R1(dhcp-config)# <b>exit</b></pre>
+<h3>Command by command</h3>
+<div class="tbl"><table><thead><tr><th>Command</th><th>Mode</th><th>What it does</th></tr></thead><tbody>
+<tr><td>ip dhcp excluded-address</td><td><b>Global</b></td><td>Carves addresses out so they're never leased. Gateways, servers, printers, HSRP VIPs.</td></tr>
+<tr><td>ip dhcp pool <i>name</i></td><td>Global</td><td>Creates the pool and drops you into <code>(dhcp-config)#</code>. The name is local, pick something that reads like the subnet.</td></tr>
+<tr><td>network</td><td>Pool</td><td>The subnet to lease from. The router also uses this to match which pool serves an incoming request.</td></tr>
+<tr><td>default-router</td><td>Pool</td><td>Option 3 — the gateway. Must be an address <b>inside</b> this subnet.</td></tr>
+<tr><td>dns-server</td><td>Pool</td><td>Option 6 — up to eight, in preference order.</td></tr>
+<tr><td>domain-name</td><td>Pool</td><td>Option 15 — the DNS suffix.</td></tr>
+<tr><td>lease</td><td>Pool</td><td>Option 51 — <code>days hours minutes</code>. Default 1 day.</td></tr>
+</tbody></table></div>
+<div class="warn"><p><b>Exclusions are global, not per-pool.</b> Typing <code>ip dhcp excluded-address</code> inside <code>(dhcp-config)#</code> is rejected. This is a favourite exam question and a real-world foot-gun — get it wrong and the router happily leases <code>.1</code> to a laptop, duplicating your gateway.</p></div>
+<div class="human"><p>Exclusions are the VIP parking bays outside an arena. You tell the attendants to keep bays 1 to 10 empty for staff, permanently, before the gates open. Everyone else fills up from bay 11 onward and never notices the rule exists.</p></div>
+<div class="note"><p><code>service dhcp</code> is on by default. If a router flatly refuses to serve anything despite a perfect pool, check for <code>no service dhcp</code> in the running config.</p></div>
+</section>
+
+    <section class="topic" id="ios-reservations" data-group="IOS DHCP Server" data-tag="RESERVATION">
+  <div class="topic-head"><span class="eyebrow">IOS DHCP Server</span><span class="tag">RESERVATION</span>
+    <h2>Manual Bindings — Reserving an Address by MAC</h2></div>
+<p>A printer needs a fixed address, but you'd rather not walk to it and type one in. A <b>manual binding</b> is a pool containing exactly one host, tied to a MAC.</p>
+<pre class="cli">R1(config)# <b>ip dhcp pool PRINTER-HR</b>
+R1(dhcp-config)# <b>host 10.10.10.50 255.255.255.0</b>
+R1(dhcp-config)# <b>client-identifier 0100.0c29.a14b.21</b>   <i>01 + MAC 000c.29a1.4b21</i>
+R1(dhcp-config)# <b>default-router 10.10.10.1</b>
+R1(dhcp-config)# <b>dns-server 10.10.20.10</b></pre>
+<div class="warn"><p>The <b><code>01</code> prefix</b> on <code>client-identifier</code> is the Ethernet hardware type, not part of the MAC. Miss it and the binding silently never matches. The alternative <code>hardware-address 000c.29a1.4b21</code> takes the raw MAC with no prefix — but many clients send a client-ID, so <code>client-identifier</code> is the more reliable of the two.</p></div>
+<div class="note"><p>Reserved addresses should <b>also</b> be inside an <code>ip dhcp excluded-address</code> range, so the dynamic pool can never hand <code>.50</code> to a laptop before the printer boots.</p></div>
+</section>
+
+    <section class="topic" id="ios-verification" data-group="IOS DHCP Server" data-tag="VERIFICATION">
+  <div class="topic-head"><span class="eyebrow">IOS DHCP Server</span><span class="tag">VERIFICATION</span>
+    <h2>The Verification Desk</h2></div>
+<h3><code>show ip dhcp pool</code> — capacity and utilisation</h3>
+<pre class="cli">R1# <b>show ip dhcp pool</b>
+
+Pool 10.10.10.0_Clients :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0
+ <u>Total addresses                : 254</u>          <i>size of the network statement</i>
+ <u>Leased addresses               : 2</u>            <i>&lt;- how many clients are actually bound</i>
+ Excluded addresses             : 10
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index  IP address range              Leased/Excluded/Total
+ 10.10.10.13    10.10.10.1  - 10.10.10.254    2 / 10 / 254</pre>
+<div class="note"><p>The line that answers <b>"is the pool exhausted?"</b> is <b>Leased addresses</b> against <b>Total addresses</b>. If leased ≈ total minus excluded, nobody new can get an address — either you undersized the subnet or something is eating leases.</p></div>
+<h3><code>show ip dhcp binding</code> — who has what</h3>
+<pre class="cli">R1# <b>show ip dhcp binding</b>
+Bindings from all pools not associated with VRF:
+IP address       Client-ID/              Lease expiration        Type
+                 Hardware address/
+                 User name
+<u>10.10.10.11</u>      0100.0c29.b710.f4      Aug 23 2026 06:14 AM    Automatic
+<u>10.10.10.12</u>      0100.0c29.3388.ac      Aug 23 2026 06:19 AM    Automatic
+10.10.10.50      0100.0c29.a14b.21      Infinite                <u>Manual</u>
+<i>&lt;- the first dynamic lease starts at .11, proving the .1–.10 exclusion took effect</i></pre>
+<div class="human"><p>The hotel's occupancy board. Room number, whose key card is in it, and when checkout is. The manual binding is the suite that's permanently reserved under one name.</p></div>
+<h3><code>show ip dhcp conflict</code> — duplicate address detection</h3>
+<pre class="cli">R1# <b>show ip dhcp conflict</b>
+IP address        Detection method   Detection time
+10.10.10.24       <u>Ping</u>               Aug 22 2026 09:41 AM
+10.10.10.31       <u>Gratuitous ARP</u>      Aug 22 2026 10:02 AM</pre>
+<p>Before offering an address the server <b>pings</b> it; the client, after the Ack, sends a <b>gratuitous ARP</b> for it. Either method finding a live host logs a conflict and pulls that address out of service until you clear it.</p>
+<pre class="cli">R1# <b>clear ip dhcp conflict *</b>       <i>put conflicted addresses back in the pool</i>
+R1# <b>clear ip dhcp binding *</b>        <i>wipe all dynamic leases — clients must re-DORA</i>
+R1(config)# <b>ip dhcp ping packets 2</b> <i>default: 2 pings before offering</i>
+R1(config)# <b>ip dhcp ping timeout 500</b> <i>ms to wait for a reply</i></pre>
+<div class="warn"><p>A growing conflict list nearly always means <b>a static address was configured inside the dynamic range</b>. Fix it by extending the exclusions, not by clearing the conflicts on a schedule.</p></div>
+<h3><code>show ip dhcp server statistics</code> — message counters</h3>
+<pre class="cli">R1# <b>show ip dhcp server statistics</b>
+Memory usage         26088
+Address pools        1
+Automatic bindings   2
+Manual bindings      1
+Expired bindings     0
+Malformed messages   0
+
+Message              Received
+<u>BOOTREQUEST          0</u>
+<u>DHCPDISCOVER         14</u>      <i>&lt;- clients are asking</i>
+DHCPREQUEST          9
+DHCPDECLINE          0
+DHCPRELEASE          2
+DHCPINFORM           0
+
+Message              Sent
+<u>DHCPOFFER            14</u>      <i>&lt;- and the server is answering</i>
+DHCPACK              9
+DHCPNAK              0</pre>
+<div class="note"><p>This is the fastest way to split the problem in half. <b>Discover = 0</b> means the request never arrived — a Layer 2, VLAN or relay problem. <b>Discover high, Offer = 0</b> means it arrived and the server refused — no matching pool, or the pool is empty.</p></div>
+</section>
+
+    <section class="topic" id="ios-server-blueprint" data-group="IOS DHCP Server" data-tag="BLUEPRINT">
+  <div class="topic-head"><span class="eyebrow">IOS DHCP Server</span><span class="tag">BLUEPRINT</span>
+    <h2>Complete Running-Config</h2></div>
+<pre class="cli">!
+version 15.4
+hostname R1
+!
+<b>ip dhcp excluded-address 10.10.10.1 10.10.10.10</b>
+!
+<b>ip dhcp pool 10.10.10.0_Clients</b>
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 10.10.20.10
+ domain-name cyberjay.lab
+ lease 0 8 0
+!
+<b>ip dhcp pool PRINTER-HR</b>
+ host 10.10.10.50 255.255.255.0
+ client-identifier 0100.0c29.a14b.21
+ default-router 10.10.10.1
+!
+interface FastEthernet0/1
+ description Access segment - DHCP clients
+ ip address 10.10.10.1 255.255.255.0
+ no shutdown
+!
+interface FastEthernet1/0
+ description Server segment - DNS lives here
+ ip address 10.10.20.1 255.255.255.0
+ no shutdown
+!
+end</pre>
+</section>
+
+    <section class="topic" id="multi-vlan-lab" data-group="IOS DHCP Server" data-tag="LAB">
+  <div class="topic-head"><span class="eyebrow">IOS DHCP Server</span><span class="tag">LAB</span>
+    <h2>Lab — One Router, Three VLANs, Three Pools</h2></div>
+<p>The realistic version: router-on-a-stick with VLANs 10, 20 and 30, and R1 serving all three subnets from one config. This is where pool selection by <b>ingress subinterface</b> becomes visible.</p>
+<figure><svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="270" y="16" width="220" height="64" rx="8" fill="#ffb703" fill-opacity="0.07" stroke="#ffb703" stroke-width="1.8"/>
+<text x="380" y="38" fill="#ffb703" font-size="12" font-weight="bold" text-anchor="middle">R1 · G0/0</text>
+<text x="380" y="55" fill="#8ba3b8" font-size="8.5" text-anchor="middle">G0/0.10  10.10.10.1/24   dot1q 10</text>
+<text x="380" y="68" fill="#8ba3b8" font-size="8.5" text-anchor="middle">G0/0.20  10.10.20.1/24 · G0/0.30  10.10.30.1/24</text>
+<line x1="380" y1="80" x2="380" y2="130" stroke="#5bd68a" stroke-width="2.2"/>
+<text x="395" y="100" fill="#5bd68a" font-size="9">802.1Q TRUNK</text>
+<text x="395" y="115" fill="#8ba3b8" font-size="8">VLANs 10,20,30</text>
+<rect x="290" y="130" width="180" height="44" rx="7" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.7"/>
+<text x="380" y="150" fill="#2ec4b6" font-size="11" font-weight="bold" text-anchor="middle">SW1</text>
+<text x="380" y="165" fill="#8ba3b8" font-size="8" text-anchor="middle">G0/1 trunk to R1</text>
+<line x1="330" y1="174" x2="150" y2="222" stroke="#1f3b52" stroke-width="1.4"/>
+<line x1="380" y1="174" x2="380" y2="222" stroke="#1f3b52" stroke-width="1.4"/>
+<line x1="430" y1="174" x2="610" y2="222" stroke="#1f3b52" stroke-width="1.4"/>
+<rect x="70" y="222" width="160" height="70" rx="7" fill="#152a3d" stroke="#5bd68a" stroke-width="1.5"/>
+<text x="150" y="242" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">VLAN 10 · ENG</text>
+<text x="150" y="258" fill="#8ba3b8" font-size="8.5" text-anchor="middle">Fa0/1 access</text>
+<text x="150" y="273" fill="#8ba3b8" font-size="8.5" text-anchor="middle">10.10.10.0/24</text>
+<text x="150" y="287" fill="#ffb703" font-size="8.5" text-anchor="middle">pool VLAN10_POOL</text>
+<rect x="300" y="222" width="160" height="70" rx="7" fill="#152a3d" stroke="#5bd68a" stroke-width="1.5"/>
+<text x="380" y="242" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">VLAN 20 · SALES</text>
+<text x="380" y="258" fill="#8ba3b8" font-size="8.5" text-anchor="middle">Fa0/2 access</text>
+<text x="380" y="273" fill="#8ba3b8" font-size="8.5" text-anchor="middle">10.10.20.0/24</text>
+<text x="380" y="287" fill="#ffb703" font-size="8.5" text-anchor="middle">pool VLAN20_POOL</text>
+<rect x="530" y="222" width="160" height="70" rx="7" fill="#152a3d" stroke="#5bd68a" stroke-width="1.5"/>
+<text x="610" y="242" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">VLAN 30 · VOICE</text>
+<text x="610" y="258" fill="#8ba3b8" font-size="8.5" text-anchor="middle">Fa0/3 voice vlan</text>
+<text x="610" y="273" fill="#8ba3b8" font-size="8.5" text-anchor="middle">10.10.30.0/24</text>
+<text x="610" y="287" fill="#ffb703" font-size="8.5" text-anchor="middle">pool VLAN30_VOICE</text>
+<rect x="60" y="316" width="640" height="60" rx="7" fill="none" stroke="#1f3b52" stroke-dasharray="4 3"/>
+<text x="380" y="336" fill="#ffb703" font-size="9.5" text-anchor="middle">HOW R1 PICKS THE POOL</text>
+<text x="380" y="353" fill="#8ba3b8" font-size="8.5" text-anchor="middle">the Discover arrives tagged VLAN 20, so it lands on subinterface G0/0.20 (10.10.20.1/24)</text>
+<text x="380" y="368" fill="#8ba3b8" font-size="8.5" text-anchor="middle">R1 matches that interface's subnet against every pool's network statement → VLAN20_POOL</text>
+</svg><figcaption>One router, three subinterfaces, three pools. The ingress subinterface's own subnet is what selects the pool.</figcaption></figure>
+<pre class="cli">! ---------- R1 ----------
+<b>ip dhcp excluded-address 10.10.10.1 10.10.10.10</b>
+<b>ip dhcp excluded-address 10.10.20.1 10.10.20.10</b>
+<b>ip dhcp excluded-address 10.10.30.1 10.10.30.10</b>
+!
+<b>ip dhcp pool VLAN10_POOL</b>
+ network 10.10.10.0 255.255.255.0
+ default-router 10.10.10.1
+ dns-server 10.10.20.10
+!
+<b>ip dhcp pool VLAN20_POOL</b>
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+ dns-server 10.10.20.10
+!
+<b>ip dhcp pool VLAN30_VOICE</b>
+ network 10.10.30.0 255.255.255.0
+ default-router 10.10.30.1
+ <u>option 150 ip 10.10.20.25</u>          <i>TFTP for phone firmware/config</i>
+!
+interface GigabitEthernet0/0
+ no ip address
+ no shutdown
+!
+interface GigabitEthernet0/0.10
+ <b>encapsulation dot1Q 10</b>
+ ip address 10.10.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.20
+ <b>encapsulation dot1Q 20</b>
+ ip address 10.10.20.1 255.255.255.0
+!
+interface GigabitEthernet0/0.30
+ <b>encapsulation dot1Q 30</b>
+ ip address 10.10.30.1 255.255.255.0
+
+! ---------- SW1 ----------
+interface GigabitEthernet0/1
+ <b>switchport trunk encapsulation dot1q</b>
+ <b>switchport mode trunk</b>
+ switchport trunk allowed vlan 10,20,30
+!
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 10
+ <b>spanning-tree portfast</b>            <i>or DORA times out at boot</i></pre>
+<div class="note"><p><b>No <code>ip helper-address</code> anywhere in this config.</b> R1 is directly attached to all three subnets via subinterfaces, so it receives the broadcasts natively. Helpers only appear when the server is somewhere else.</p></div>
+<div class="warn"><p>If VLAN 20 clients get addresses and VLAN 30 clients get APIPA, check the trunk before the pool: <code>show interfaces trunk</code>. A VLAN pruned off the trunk means the Discover never reaches R1 at all, and the pool is innocent.</p></div>
+</section>
+
+    <!-- ---------- GROUP: DHCP Relay ---------- -->
+
+    <section class="topic" id="broadcast-barrier" data-group="DHCP Relay" data-tag="PROBLEM">
+  <div class="topic-head"><span class="eyebrow">DHCP Relay</span><span class="tag">PROBLEM</span>
+    <h2>The Broadcast Barrier</h2></div>
+<p>Enterprises don't put a DHCP server in every subnet — addressing is centralised on a server cluster in the datacentre. That collides head-on with the protocol: <b>clients find servers by broadcasting</b>, and <b>routers exist to stop broadcasts</b>.</p>
+<figure><svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="30" y="60" width="150" height="60" rx="7" fill="#152a3d" stroke="#5bd68a" stroke-width="1.5"/>
+<text x="105" y="84" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">PC1</text>
+<text x="105" y="100" fill="#8ba3b8" font-size="8.5" text-anchor="middle">0.0.0.0 · no lease</text>
+<line x1="180" y1="90" x2="300" y2="90" stroke="#2ec4b6" stroke-width="2.2"/>
+<text x="240" y="80" fill="#2ec4b6" font-size="9" text-anchor="middle">DISCOVER</text>
+<text x="240" y="106" fill="#8ba3b8" font-size="8" text-anchor="middle">255.255.255.255</text>
+<rect x="300" y="52" width="150" height="76" rx="8" fill="#ffb703" fill-opacity="0.07" stroke="#ffb703" stroke-width="1.8"/>
+<text x="375" y="76" fill="#ffb703" font-size="11" font-weight="bold" text-anchor="middle">R1</text>
+<text x="375" y="93" fill="#ff6b6b" font-size="9" font-weight="bold" text-anchor="middle">DROPS IT</text>
+<text x="375" y="110" fill="#8ba3b8" font-size="8" text-anchor="middle">routers never forward</text>
+<text x="375" y="121" fill="#8ba3b8" font-size="8" text-anchor="middle">limited broadcasts</text>
+<g stroke="#ff6b6b" stroke-width="2.4"><line x1="462" y1="76" x2="490" y2="104"/><line x1="490" y1="76" x2="462" y2="104"/></g>
+<line x1="510" y1="90" x2="580" y2="90" stroke="#1f3b52" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="580" y="60" width="150" height="60" rx="7" fill="#152a3d" stroke="#8ba3b8" stroke-width="1.5"/>
+<text x="655" y="84" fill="#e4edf4" font-size="10" font-weight="bold" text-anchor="middle">DHCP SERVER</text>
+<text x="655" y="100" fill="#8ba3b8" font-size="8.5" text-anchor="middle">10.10.20.10 · never hears it</text>
+<rect x="30" y="160" width="700" height="70" rx="8" fill="#ff6b6b" fill-opacity="0.06" stroke="#ff6b6b" stroke-width="1.3"/>
+<text x="380" y="182" fill="#ff6b6b" font-size="10" font-weight="bold" text-anchor="middle">RESULT: PC1 self-assigns 169.254.163.89 — "no DHCP server available"</text>
+<text x="380" y="202" fill="#8ba3b8" font-size="8.5" text-anchor="middle">the server is up, the routing is fine, the cable is fine, the pool is full of addresses</text>
+<text x="380" y="218" fill="#5bd68a" font-size="8.5" text-anchor="middle">the only missing piece is one interface command on R1</text>
+</svg><figcaption>Everything works except the one thing that matters: the broadcast dies at the router.</figcaption></figure>
+<div class="human"><p>You've been told to shout for help in the lobby. The help desk is in a different building across the car park with the doors shut. Shouting louder will never work — you need somebody standing in the lobby whose job is to hear you and then <b>make a phone call</b> on your behalf.</p></div>
+</section>
+
+    <section class="topic" id="helper-address" data-group="DHCP Relay" data-tag="SOLUTION">
+  <div class="topic-head"><span class="eyebrow">DHCP Relay</span><span class="tag">SOLUTION</span>
+    <h2><code>ip helper-address</code> — The Relay Agent</h2></div>
+<p>Configure the relay on the <b>interface facing the clients</b> — the one that receives the broadcast — pointing at the server's unicast address. The router then converts broadcast to unicast and routes it normally.</p>
+<pre class="cli">R1(config)# <b>interface FastEthernet0/1</b>       <i>the CLIENT-side interface, not the server side</i>
+R1(config-if)# <b>ip helper-address 10.10.20.10</b>
+!
+<i>redundant servers? just add more — the router relays to all of them</i>
+R1(config-if)# <b>ip helper-address 10.10.20.11</b></pre>
+<h3>What the router does with the packet</h3>
+<ol class="steps">
+<li>Receives the broadcast Discover on F0/1.</li>
+<li>Rewrites the destination IP from <code>255.255.255.255</code> to <b>10.10.20.10</b> (unicast).</li>
+<li>Rewrites the source IP to the <b>receiving interface's address</b>, 10.10.10.1.</li>
+<li>Stamps <b><code>giaddr</code> = 10.10.10.1</b> inside the DHCP payload — the tag that tells the server which subnet to lease from.</li>
+<li>Routes it out the normal way. The reply comes back to <code>giaddr</code>, and R1 delivers it to the client on the local segment.</li>
+</ol>
+<div class="human"><p>The <code>ip helper-address</code> command is a mail forwarder. Someone drops a letter in the local box addressed to "whoever hands out addresses" — unmailable. The forwarder picks it up, puts it in a fresh envelope with the head office's exact street address on the front <b>and its own branch address as the return address</b>, and posts it properly.</p></div>
+<div class="warn"><p>The single most common mistake: putting the helper on the <b>server-facing</b> interface. It goes on the interface where the clients live, because that's where the broadcast arrives. On a Layer 3 switch, it goes on the <b>SVI</b> for the client VLAN.</p></div>
+<pre class="cli"><i>Layer 3 switch version — one helper per client VLAN SVI</i>
+SW1(config)# <b>interface vlan 10</b>
+SW1(config-if)# ip address 10.10.10.1 255.255.255.0
+SW1(config-if)# <b>ip helper-address 10.10.20.10</b>
+!
+SW1(config)# <b>interface vlan 20</b>
+SW1(config-if)# ip address 10.10.20.1 255.255.255.0
+SW1(config-if)# <b>ip helper-address 10.10.20.10</b></pre>
+</section>
+
+    <section class="topic" id="helper-forwarded-protocols" data-group="DHCP Relay" data-tag="GOTCHA">
+  <div class="topic-head"><span class="eyebrow">DHCP Relay</span><span class="tag">GOTCHA</span>
+    <h2>Helper Forwards Eight Protocols, Not Just DHCP</h2></div>
+<p>Often missed and genuinely important: <code>ip helper-address</code> is a <b>UDP forwarder</b>, and by default it relays <b>eight</b> broadcast services, not only DHCP.</p>
+<div class="tbl"><table><thead><tr><th>Port</th><th>Service</th><th>Still relevant?</th></tr></thead><tbody>
+<tr><td>37</td><td>TIME</td><td>Effectively dead — NTP replaced it.</td></tr>
+<tr><td>49</td><td>TACACS</td><td>Legacy broadcast discovery.</td></tr>
+<tr><td>53</td><td>DNS</td><td>Rarely broadcast today.</td></tr>
+<tr><td>67</td><td>DHCP/BOOTP server</td><td><b>Yes — the one you wanted.</b></td></tr>
+<tr><td>68</td><td>DHCP/BOOTP client</td><td><b>Yes.</b></td></tr>
+<tr><td>69</td><td>TFTP</td><td>Occasionally used for PXE/boot.</td></tr>
+<tr><td>137</td><td>NetBIOS name service</td><td>Legacy Windows — usually unwanted noise.</td></tr>
+<tr><td>138</td><td>NetBIOS datagram</td><td>Legacy Windows — usually unwanted noise.</td></tr>
+</tbody></table></div>
+<pre class="cli"><i>Relay DHCP only, drop the other seven</i>
+R1(config)# <b>no ip forward-protocol udp 37</b>
+R1(config)# <b>no ip forward-protocol udp 49</b>
+R1(config)# <b>no ip forward-protocol udp 53</b>
+R1(config)# <b>no ip forward-protocol udp 137</b>
+R1(config)# <b>no ip forward-protocol udp 138</b>
+!
+<i>or add a port that isn't relayed by default</i>
+R1(config)# <b>ip forward-protocol udp 4011</b>       <i>PXE proxyDHCP</i>
+!
+R1# <b>show ip forward-protocol</b></pre>
+<div class="note"><p>Real-world consequence: a helper added for DHCP on a large VLAN quietly starts pumping NetBIOS broadcast traffic across the WAN to the datacentre. Trimming <code>ip forward-protocol</code> is standard hygiene on branch routers.</p></div>
+</section>
+
+    <section class="topic" id="giaddr" data-group="DHCP Relay" data-tag="KEY MECHANIC">
+  <div class="topic-head"><span class="eyebrow">DHCP Relay</span><span class="tag">KEY MECHANIC</span>
+    <h2>GIADDR — How the Server Knows Which Pool to Use</h2></div>
+<p>One server, twenty subnets, and every request arrives unicast from a router rather than a client. The <b>giaddr</b> field is the only thing telling the server which scope to lease from.</p>
+<figure><svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="20" y="40" width="140" height="56" rx="7" fill="#152a3d" stroke="#5bd68a" stroke-width="1.5"/>
+<text x="90" y="62" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">PC · VLAN 10</text>
+<text x="90" y="80" fill="#8ba3b8" font-size="8" text-anchor="middle">broadcast DISCOVER</text>
+<line x1="160" y1="68" x2="240" y2="68" stroke="#2ec4b6" stroke-width="2"/>
+<rect x="240" y="30" width="170" height="76" rx="8" fill="#ffb703" fill-opacity="0.07" stroke="#ffb703" stroke-width="1.7"/>
+<text x="325" y="52" fill="#ffb703" font-size="11" font-weight="bold" text-anchor="middle">R1 · RELAY</text>
+<text x="325" y="70" fill="#8ba3b8" font-size="8" text-anchor="middle">received on 10.10.10.1</text>
+<text x="325" y="86" fill="#5bd68a" font-size="8.5" font-weight="bold" text-anchor="middle">giaddr = 10.10.10.1</text>
+<text x="325" y="99" fill="#8ba3b8" font-size="8" text-anchor="middle">→ unicast to 172.16.50.100</text>
+<line x1="410" y1="68" x2="500" y2="68" stroke="#ffb703" stroke-width="2"/>
+<rect x="500" y="30" width="240" height="76" rx="8" fill="#152a3d" stroke="#8ba3b8" stroke-width="1.5"/>
+<text x="620" y="52" fill="#e4edf4" font-size="10" font-weight="bold" text-anchor="middle">DHCP SERVER 172.16.50.100</text>
+<text x="620" y="70" fill="#8ba3b8" font-size="8" text-anchor="middle">reads giaddr, not the source IP</text>
+<text x="620" y="88" fill="#5bd68a" font-size="8.5" text-anchor="middle">10.10.10.1 falls inside 10.10.10.0/24</text>
+<rect x="220" y="140" width="520" height="46" rx="7" fill="#5bd68a" fill-opacity="0.07" stroke="#5bd68a" stroke-width="1.4"/>
+<text x="480" y="159" fill="#5bd68a" font-size="9.5" font-weight="bold" text-anchor="middle">SCOPE 10.10.10.0/24 · MATCH → lease 10.10.10.11</text>
+<text x="480" y="176" fill="#8ba3b8" font-size="8.5" text-anchor="middle">gateway handed back = 10.10.10.1, the client's own local router</text>
+<rect x="220" y="196" width="520" height="34" rx="7" fill="none" stroke="#1f3b52" stroke-dasharray="4 3"/>
+<text x="480" y="217" fill="#8ba3b8" font-size="8.5" text-anchor="middle">SCOPE 172.16.50.0/24 · no match — this is the server's own local subnet</text>
+<rect x="220" y="240" width="520" height="34" rx="7" fill="none" stroke="#1f3b52" stroke-dasharray="4 3"/>
+<text x="480" y="261" fill="#8ba3b8" font-size="8.5" text-anchor="middle">SCOPE 192.168.10.0/24 · no match — that's the branch site's scope</text>
+<text x="380" y="300" fill="#ffb703" font-size="9.5" text-anchor="middle">giaddr = 0.0.0.0 means "no relay" — the server then uses the subnet it received the packet on</text>
+<text x="380" y="320" fill="#8ba3b8" font-size="8.5" text-anchor="middle">this is why a relayed request with a zeroed giaddr gets silently ignored or served the wrong scope</text>
+</svg><figcaption>The relay stamps its own ingress interface address into giaddr; the server matches that against its scopes.</figcaption></figure>
+<div class="human"><p>Filling in a form at a branch office and posting it to head office. Head office doesn't know or care where you personally sit — but the branch stamp in the corner of the form tells them which regional stock to allocate from. Lose the stamp and your form is unprocessable.</p></div>
+<div class="note"><p>The <b>gateway the client receives is not the relay's decision</b> — it comes from the scope's own configured router option. giaddr only selects the scope. Configure <code>default-router</code> as the <b>branch's local</b> interface, never the server's.</p></div>
+</section>
+
+    <section class="topic" id="relay-scenario1" data-group="DHCP Relay" data-tag="SCENARIO 1">
+  <div class="topic-head"><span class="eyebrow">DHCP Relay</span><span class="tag">SCENARIO 1</span>
+    <h2>Scenario 1 — Central Campus Server, Same Site</h2></div>
+<p>The server lives in a server VLAN on the same campus, one router hop away from the users.</p>
+<figure><svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="290" y="14" width="190" height="42" rx="6" fill="#152a3d" stroke="#8ba3b8" stroke-width="1.5"/>
+<text x="385" y="32" fill="#e4edf4" font-size="10" font-weight="bold" text-anchor="middle">DHCP + DNS SERVER</text>
+<text x="385" y="47" fill="#8ba3b8" font-size="8.5" text-anchor="middle">10.10.20.10</text>
+<line x1="385" y1="56" x2="385" y2="84" stroke="#1f3b52" stroke-width="1.5"/>
+<text x="400" y="73" fill="#8ba3b8" font-size="8">F2/0</text>
+<rect x="305" y="84" width="160" height="38" rx="7" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.6"/>
+<text x="385" y="108" fill="#2ec4b6" font-size="11" font-weight="bold" text-anchor="middle">SW2</text>
+<line x1="385" y1="122" x2="385" y2="158" stroke="#1f3b52" stroke-width="1.5"/>
+<text x="400" y="136" fill="#8ba3b8" font-size="8">F1/0</text>
+<text x="400" y="152" fill="#ffb703" font-size="8">10.10.20.1/24</text>
+<rect x="275" y="158" width="220" height="58" rx="8" fill="#ffb703" fill-opacity="0.07" stroke="#ffb703" stroke-width="1.8"/>
+<text x="385" y="180" fill="#ffb703" font-size="12" font-weight="bold" text-anchor="middle">R1 · RELAY AGENT</text>
+<text x="385" y="196" fill="#8ba3b8" font-size="8.5" text-anchor="middle">no pools configured here at all</text>
+<text x="385" y="209" fill="#5bd68a" font-size="8" text-anchor="middle">it only forwards, it never leases</text>
+<line x1="385" y1="216" x2="385" y2="256" stroke="#1f3b52" stroke-width="1.5"/>
+<rect x="450" y="222" width="290" height="30" rx="5" fill="#5bd68a" fill-opacity="0.08" stroke="#5bd68a" stroke-width="1.3"/>
+<text x="595" y="241" fill="#5bd68a" font-size="8.5" text-anchor="middle">F0/1 · 10.10.10.1/24 · ip helper-address HERE</text>
+<line x1="450" y1="237" x2="390" y2="237" stroke="#5bd68a" stroke-width="1.3"/>
+<rect x="305" y="256" width="160" height="38" rx="7" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.6"/>
+<text x="385" y="280" fill="#2ec4b6" font-size="11" font-weight="bold" text-anchor="middle">SW1</text>
+<line x1="345" y1="294" x2="230" y2="330" stroke="#1f3b52" stroke-width="1.4"/>
+<line x1="425" y1="294" x2="540" y2="330" stroke="#1f3b52" stroke-width="1.4"/>
+<rect x="150" y="330" width="160" height="40" rx="6" fill="#152a3d" stroke="#5bd68a" stroke-width="1.5"/>
+<text x="230" y="355" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">PC1 → 10.10.10.11</text>
+<rect x="460" y="330" width="160" height="40" rx="6" fill="#152a3d" stroke="#5bd68a" stroke-width="1.5"/>
+<text x="540" y="355" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">PC2 → 10.10.10.12</text>
+</svg><figcaption>The helper goes on F0/1 — the interface the clients broadcast into.</figcaption></figure>
+<pre class="cli">!
+hostname R1
+!
+interface FastEthernet0/1
+ description User access segment
+ ip address 10.10.10.1 255.255.255.0
+ <b>ip helper-address 10.10.20.10</b>
+ no shutdown
+!
+interface FastEthernet1/0
+ description Central server segment
+ ip address 10.10.20.1 255.255.255.0
+ no shutdown
+!
+end</pre>
+<pre class="cli">R1# <b>show ip interface FastEthernet0/1 | include Helper</b>
+  <u>Helper address is 10.10.20.10</u>      <i>&lt;- the line that confirms the relay is armed</i></pre>
+<div class="note"><p>R1 has <b>no pool and no bindings</b>. <code>show ip dhcp binding</code> on a relay agent is empty and that's correct — the bindings live on the server. Engineers waste hours looking for leases on the relay.</p></div>
+</section>
+
+    <section class="topic" id="relay-scenario2" data-group="DHCP Relay" data-tag="SCENARIO 2">
+  <div class="topic-head"><span class="eyebrow">DHCP Relay</span><span class="tag">SCENARIO 2</span>
+    <h2>Scenario 2 — Branch Site Across the WAN</h2></div>
+<p>Branch users, no local server, addresses served from a datacentre hundreds of miles away over MPLS or a VPN tunnel. Three things must be right simultaneously: the relay, the routing <b>both ways</b>, and a scope on the server matching the branch subnet.</p>
+<figure><svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="20" y="16" width="330" height="360" rx="9" fill="#2ec4b6" fill-opacity="0.04" stroke="#2ec4b6" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="185" y="36" fill="#2ec4b6" font-size="10" font-weight="bold" text-anchor="middle">BRANCH SITE · 192.168.10.0/24</text>
+<rect x="410" y="16" width="330" height="360" rx="9" fill="#ffb703" fill-opacity="0.04" stroke="#ffb703" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="575" y="36" fill="#ffb703" font-size="10" font-weight="bold" text-anchor="middle">HQ DATACENTRE · 172.16.50.0/24</text>
+<rect x="80" y="54" width="90" height="34" rx="5" fill="#152a3d" stroke="#5bd68a" stroke-width="1.4"/>
+<text x="125" y="76" fill="#5bd68a" font-size="9" text-anchor="middle">PC1</text>
+<rect x="200" y="54" width="90" height="34" rx="5" fill="#152a3d" stroke="#5bd68a" stroke-width="1.4"/>
+<text x="245" y="76" fill="#5bd68a" font-size="9" text-anchor="middle">PC2</text>
+<line x1="125" y1="88" x2="160" y2="118" stroke="#1f3b52" stroke-width="1.3"/>
+<line x1="245" y1="88" x2="210" y2="118" stroke="#1f3b52" stroke-width="1.3"/>
+<rect x="105" y="118" width="160" height="36" rx="6" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.6"/>
+<text x="185" y="141" fill="#2ec4b6" font-size="10" font-weight="bold" text-anchor="middle">Sw-BR1</text>
+<line x1="185" y1="154" x2="185" y2="196" stroke="#1f3b52" stroke-width="1.5"/>
+<text x="196" y="176" fill="#5bd68a" font-size="8">G0/1 · 192.168.10.1</text>
+<rect x="105" y="196" width="160" height="54" rx="7" fill="#ffb703" fill-opacity="0.07" stroke="#ffb703" stroke-width="1.7"/>
+<text x="185" y="216" fill="#ffb703" font-size="11" font-weight="bold" text-anchor="middle">R-BR1</text>
+<text x="185" y="232" fill="#8ba3b8" font-size="8" text-anchor="middle">helper 172.16.50.100</text>
+<text x="185" y="244" fill="#5bd68a" font-size="8" text-anchor="middle">stamps giaddr 192.168.10.1</text>
+<line x1="265" y1="223" x2="495" y2="223" stroke="#5bd68a" stroke-width="2.2"/>
+<text x="380" y="212" fill="#5bd68a" font-size="9" text-anchor="middle">WAN P2P · 10.254.1.0/30</text>
+<text x="380" y="240" fill="#8ba3b8" font-size="8" text-anchor="middle">.2 ────────── .1</text>
+<rect x="495" y="196" width="160" height="54" rx="7" fill="#ffb703" fill-opacity="0.07" stroke="#ffb703" stroke-width="1.7"/>
+<text x="575" y="216" fill="#ffb703" font-size="11" font-weight="bold" text-anchor="middle">R-HQ1</text>
+<text x="575" y="232" fill="#8ba3b8" font-size="8" text-anchor="middle">no helper needed</text>
+<text x="575" y="244" fill="#ff6b6b" font-size="8" text-anchor="middle">MUST have route back</text>
+<line x1="575" y1="196" x2="575" y2="154" stroke="#1f3b52" stroke-width="1.5"/>
+<text x="586" y="176" fill="#8ba3b8" font-size="8">G0/1 · 172.16.50.1</text>
+<rect x="495" y="118" width="160" height="36" rx="6" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.6"/>
+<text x="575" y="141" fill="#2ec4b6" font-size="10" font-weight="bold" text-anchor="middle">Sw-HQ1</text>
+<line x1="575" y1="118" x2="575" y2="88" stroke="#1f3b52" stroke-width="1.5"/>
+<rect x="480" y="52" width="190" height="36" rx="6" fill="#152a3d" stroke="#8ba3b8" stroke-width="1.5"/>
+<text x="575" y="70" fill="#e4edf4" font-size="9.5" font-weight="bold" text-anchor="middle">HQ DHCP SERVER</text>
+<text x="575" y="83" fill="#8ba3b8" font-size="8" text-anchor="middle">172.16.50.100 · 2 scopes</text>
+<rect x="40" y="288" width="680" height="76" rx="8" fill="none" stroke="#1f3b52" stroke-dasharray="4 3"/>
+<text x="380" y="308" fill="#ffb703" font-size="9.5" text-anchor="middle">THE THREE THINGS THAT MUST ALL BE TRUE</text>
+<text x="380" y="326" fill="#8ba3b8" font-size="8.5" text-anchor="middle">1 · R-BR1 relays and stamps giaddr    2 · routing exists in BOTH directions across the WAN</text>
+<text x="380" y="343" fill="#8ba3b8" font-size="8.5" text-anchor="middle">3 · the HQ server holds a scope for 192.168.10.0/24 — not just its own 172.16.50.0/24</text>
+<text x="380" y="358" fill="#5bd68a" font-size="8.5" text-anchor="middle">any one missing = branch users on 169.254.x.x</text>
+</svg><figcaption>Branch relay over a WAN. The return route on R-HQ1 is the piece most often forgotten.</figcaption></figure>
+<h3>1 · Branch router — R-BR1</h3>
+<pre class="cli">hostname R-BR1
+!
+interface GigabitEthernet0/1
+ description Branch user LAN
+ ip address 192.168.10.1 255.255.255.0
+ <b>ip helper-address 172.16.50.100</b>
+ no shutdown
+!
+interface GigabitEthernet0/0
+ description WAN P2P to HQ
+ ip address 10.254.1.2 255.255.255.252
+ no shutdown
+!
+<b>ip route 0.0.0.0 0.0.0.0 10.254.1.1</b>       <i>path to HQ must exist first</i>
+!
+end</pre>
+<h3>2 · HQ router — R-HQ1</h3>
+<pre class="cli">hostname R-HQ1
+!
+interface GigabitEthernet0/1
+ description HQ server farm
+ ip address 172.16.50.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/0
+ description WAN P2P to branch
+ ip address 10.254.1.1 255.255.255.252
+ no shutdown
+!
+<b>ip route 192.168.10.0 255.255.255.0 10.254.1.2</b>   <i>without this the OFFER dies here</i>
+!
+end</pre>
+<div class="warn"><p><b>No helper on R-HQ1.</b> It never receives client broadcasts — it only routes unicast between the relay and the server. Adding one there does nothing. What it absolutely needs is the <b>return route to 192.168.10.0/24</b>, or the server's reply to <code>giaddr</code> is dropped on the way back.</p></div>
+<h3>3 · HQ DHCP server (IOS-based) — two scopes</h3>
+<pre class="cli">hostname HQ-DHCP-Server
+!
+<i>--- local datacentre hosts ---</i>
+<b>ip dhcp excluded-address 172.16.50.1 172.16.50.20</b>
+<b>ip dhcp pool HQ_Local_Pool</b>
+ network 172.16.50.0 255.255.255.0
+ default-router 172.16.50.1
+ dns-server 172.16.50.10
+!
+<i>--- remote branch hosts, selected by giaddr ---</i>
+<b>ip dhcp excluded-address 192.168.10.1 192.168.10.10</b>
+<b>ip dhcp pool Remote_Branch_Pool</b>
+ <u>network 192.168.10.0 255.255.255.0</u>       <i>must match the branch LAN exactly</i>
+ <u>default-router 192.168.10.1</u>              <i>the BRANCH router, not HQ</i>
+ dns-server 172.16.50.10
+!
+interface GigabitEthernet0/1
+ ip address 172.16.50.100 255.255.255.0
+ no shutdown
+!
+<b>ip route 0.0.0.0 0.0.0.0 172.16.50.1</b>
+!
+end</pre>
+<h3>4 · Access switches — Sw-BR1 and Sw-HQ1</h3>
+<pre class="cli"><i>Layer 2 only. Nothing DHCP-specific except PortFast so clients don't time out.</i>
+interface range GigabitEthernet0/2 - 24
+ switchport mode access
+ switchport access vlan 10
+ <b>spanning-tree portfast</b>
+ no shutdown</pre>
+<h3>End-to-end flow</h3>
+<ol class="steps">
+<li>PC1 broadcasts a Discover into the branch LAN.</li>
+<li>R-BR1 receives it on G0/1, sets <b>giaddr = 192.168.10.1</b>, rewrites the destination to 172.16.50.100 and routes it over the WAN.</li>
+<li>R-HQ1 forwards the unicast to the server subnet — ordinary routing, nothing special.</li>
+<li>The server reads giaddr, matches <b>Remote_Branch_Pool</b>, and offers 192.168.10.11 with gateway 192.168.10.1.</li>
+<li>The reply is unicast <b>back to giaddr</b>. R-HQ1 uses its static branch route; R-BR1 receives it and delivers it onto the branch LAN as a broadcast or unicast to the client's MAC.</li>
+</ol>
+<div class="note"><p>Sanity test before touching DHCP at all: from R-BR1, <code>ping 172.16.50.100 source GigabitEthernet0/1</code>. Sourcing from the LAN interface proves the exact return path the DHCP reply will need. If that ping fails, the DHCP problem is a routing problem.</p></div>
+</section>
+
+    <section class="topic" id="relay-option82" data-group="DHCP Relay" data-tag="OPTION 82">
+  <div class="topic-head"><span class="eyebrow">DHCP Relay</span><span class="tag">OPTION 82</span>
+    <h2>Option 82 and the Relay/Snooping Collision</h2></div>
+<p><b>Option 82</b> (relay agent information) records <b>which switch port</b> a request came from — used for port-based address assignment, billing and forensics. It's also a classic silent-failure generator, because <b>DHCP snooping inserts option 82 by default on Cisco switches</b>.</p>
+<div class="tbl"><table><thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Clients get no address the moment snooping is enabled</td><td>The switch inserts option 82 while leaving <code>giaddr = 0.0.0.0</code>. The relay/server treats that as untrusted and drops it.</td><td><code>no ip dhcp snooping information option</code> on the switch</td></tr>
+<tr><td>Same, but you need option 82 kept</td><td>Router refuses relay packets carrying option 82 from a non-relay source.</td><td><code>ip dhcp relay information trusted</code> on the SVI, or <code>ip dhcp relay information trust-all</code> globally</td></tr>
+</tbody></table></div>
+<pre class="cli">SW1(config)# <b>no ip dhcp snooping information option</b>
+<i>— or keep it and tell the relay to accept it —</i>
+R1(config)# <b>ip dhcp relay information trust-all</b>
+R1(config-if)# <b>ip dhcp relay information trusted</b>
+!
+R1(config)# <b>ip dhcp relay information policy keep|replace|drop</b>
+<i>what to do with an option 82 that's already present: default is replace</i></pre>
+<div class="warn"><p>If DHCP breaks in the same change window that DHCP snooping was enabled, look here <b>first</b>. It's the single most common "snooping broke the network" cause, and the packets are dropped silently with no log on the client side.</p></div>
+</section>
+
+    <!-- ---------- GROUP: Router as DHCP Client ---------- -->
+
+    <section class="topic" id="router-client" data-group="Router as Client" data-tag="SOHO">
+  <div class="topic-head"><span class="eyebrow">Router as Client</span><span class="tag">SOHO</span>
+    <h2>The WAN Interface That Leases Its Own Address</h2></div>
+<p>Infrastructure is static — with one standard exception. A SOHO or branch edge router facing an ISP usually has no reason to buy a static public block if nothing inbound is published. Its <b>outside interface acts as a DHCP client</b> and leases a public address from the provider.</p>
+<figure><svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="20" y="16" width="360" height="368" rx="9" fill="#2ec4b6" fill-opacity="0.04" stroke="#2ec4b6" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="200" y="36" fill="#2ec4b6" font-size="10" font-weight="bold" text-anchor="middle">INSIDE · 10.10.10.0/24 private</text>
+<rect x="410" y="16" width="330" height="368" rx="9" fill="#ffb703" fill-opacity="0.04" stroke="#ffb703" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="575" y="36" fill="#ffb703" font-size="10" font-weight="bold" text-anchor="middle">OUTSIDE · provider network</text>
+<rect x="60" y="56" width="110" height="34" rx="5" fill="#152a3d" stroke="#5bd68a" stroke-width="1.4"/>
+<text x="115" y="78" fill="#5bd68a" font-size="9" text-anchor="middle">PC1</text>
+<rect x="230" y="56" width="110" height="34" rx="5" fill="#152a3d" stroke="#5bd68a" stroke-width="1.4"/>
+<text x="285" y="78" fill="#5bd68a" font-size="9" text-anchor="middle">PC2</text>
+<line x1="115" y1="90" x2="170" y2="124" stroke="#1f3b52" stroke-width="1.3"/>
+<line x1="285" y1="90" x2="230" y2="124" stroke="#1f3b52" stroke-width="1.3"/>
+<rect x="120" y="124" width="160" height="36" rx="6" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.6"/>
+<text x="200" y="147" fill="#2ec4b6" font-size="10" font-weight="bold" text-anchor="middle">SW1</text>
+<line x1="200" y1="160" x2="200" y2="204" stroke="#1f3b52" stroke-width="1.5"/>
+<text x="212" y="184" fill="#8ba3b8" font-size="8">F0/1 · 10.10.10.1/24 static</text>
+<rect x="110" y="204" width="180" height="62" rx="8" fill="#ffb703" fill-opacity="0.07" stroke="#ffb703" stroke-width="1.8"/>
+<text x="200" y="226" fill="#ffb703" font-size="12" font-weight="bold" text-anchor="middle">R1 · EDGE</text>
+<text x="200" y="243" fill="#8ba3b8" font-size="8" text-anchor="middle">inside static, outside dynamic</text>
+<text x="200" y="257" fill="#5bd68a" font-size="8" text-anchor="middle">F0/0: ip address dhcp</text>
+<line x1="290" y1="235" x2="500" y2="235" stroke="#5bd68a" stroke-width="2.2"/>
+<text x="395" y="224" fill="#5bd68a" font-size="9" text-anchor="middle">DORA runs on F0/0</text>
+<text x="395" y="252" fill="#8ba3b8" font-size="8" text-anchor="middle">leases 203.0.113.2/24</text>
+<rect x="500" y="204" width="180" height="62" rx="8" fill="#152a3d" stroke="#8ba3b8" stroke-width="1.6"/>
+<text x="590" y="226" fill="#e4edf4" font-size="11" font-weight="bold" text-anchor="middle">ISP GATEWAY</text>
+<text x="590" y="243" fill="#8ba3b8" font-size="8" text-anchor="middle">203.0.113.1 · DHCP server</text>
+<text x="590" y="257" fill="#8ba3b8" font-size="8" text-anchor="middle">pool Public_SOHO_Pool</text>
+<rect x="60" y="300" width="640" height="66" rx="8" fill="none" stroke="#1f3b52" stroke-dasharray="4 3"/>
+<text x="380" y="320" fill="#ffb703" font-size="9.5" text-anchor="middle">THE HIDDEN BONUS</text>
+<text x="380" y="338" fill="#8ba3b8" font-size="8.5" text-anchor="middle">the Ack carries option 3 (router), so R1 installs a default route automatically</text>
+<text x="380" y="355" fill="#5bd68a" font-size="8.5" text-anchor="middle">S*  0.0.0.0/0 [254/0] via 203.0.113.1 — you never type an ip route statement</text>
+</svg><figcaption>Inside static, outside leased. The default route arrives with the lease.</figcaption></figure>
+<pre class="cli">R1(config)# <b>interface FastEthernet0/0</b>
+R1(config-if)# <b>ip address dhcp</b>
+R1(config-if)# <b>no shutdown</b></pre>
+<div class="human"><p><code>ip address dhcp</code> is switching your phone out of aeroplane mode after landing abroad. You don't program the local carrier's settings by hand — the phone listens, asks who's out there, and accepts whatever temporary identity it's handed.</p></div>
+<h3>Verify — <code>show dhcp lease</code></h3>
+<pre class="cli">R1# <b>show dhcp lease</b>
+<u>Temp IP addr: 203.0.113.2</u>  for peer on Interface: FastEthernet0/0
+Temp  sub net mask: 255.255.255.0
+   DHCP Lease server: 203.0.113.1, <u>state: Bound</u>       <i>DORA completed</i>
+   DHCP transaction id: 64B8EE07
+   Lease: 86400 secs,  <u>Renewal: 43200 secs</u>,  Rebind: 75600 secs
+Temp default-gateway addr: <u>203.0.113.1</u>                <i>becomes the default route</i>
+   Next timer fires after: 11:53:13
+   Retry count: 0   Client-ID: cisco-0001.63c2.9701-Fa0/0
+   Hostname: R1</pre>
+<div class="tbl"><table><thead><tr><th>Line</th><th>What it proves</th></tr></thead><tbody>
+<tr><td>Temp IP addr</td><td>The address actually leased. If this is blank, DORA never finished.</td></tr>
+<tr><td><b>state: Bound</b></td><td>The one-word answer to "did it work?". <code>Selecting</code> or <code>Init</code> means it's still trying.</td></tr>
+<tr><td>Lease / Renewal / Rebind</td><td>86400 / 43200 / 75600 — the 100% / 50% / 87.5% pattern.</td></tr>
+<tr><td>Temp default-gateway addr</td><td>Where the auto-installed default route points.</td></tr>
+</tbody></table></div>
+<h3>Verify — <code>show ip interface brief</code></h3>
+<pre class="cli">R1# <b>show ip interface brief</b>
+Interface              IP-Address      OK? <u>Method</u> Status                Protocol
+FastEthernet0/0        203.0.113.2     YES <u>DHCP</u>   up                    up
+FastEthernet0/1        10.10.10.1      YES manual up                    up
+FastEthernet1/0        10.10.20.1      YES manual up                    up
+FastEthernet1/1        unassigned      YES unset  administratively down down
+Vlan1                  unassigned      YES unset  administratively down down</pre>
+<div class="note"><p>The <b>Method</b> column is the proof. <code>DHCP</code> instead of <code>manual</code> means that address was leased, not typed. <code>administratively down</code> on unused ports is the shutdown best practice, not a fault.</p></div>
+<pre class="cli">R1# <b>show ip route static</b>
+S*    0.0.0.0/0 [254/0] via 203.0.113.1     <i>installed by the lease, AD 254</i>
+!
+R1# <b>release dhcp FastEthernet0/0</b>          <i>drop the lease</i>
+R1# <b>renew dhcp FastEthernet0/0</b>            <i>ask again</i></pre>
+<h3>ISP-side config, for the lab</h3>
+<pre class="cli">hostname ISP
+!
+<b>ip dhcp pool Public_SOHO_Pool</b>
+ network 203.0.113.0 255.255.255.0
+ default-router 203.0.113.1
+ dns-server 8.8.8.8
+!
+interface FastEthernet0/0
+ description Downlink to customer R1
+ ip address 203.0.113.1 255.255.255.0
+ no shutdown
+!
+end</pre>
+<div class="warn"><p>The default route installed from a DHCP lease has <b>administrative distance 254</b>, so a hand-typed static (AD 1) or any routing protocol will beat it. That's usually what you want — but it means a stale manual default route silently wins over the ISP-supplied one.</p></div>
+</section>
+
+    <!-- ---------- GROUP: Client Side ---------- -->
+
+    <section class="topic" id="client-windows" data-group="Client Side" data-tag="WINDOWS">
+  <div class="topic-head"><span class="eyebrow">Client Side</span><span class="tag">WINDOWS</span>
+    <h2>Windows — Configure, Verify, Reset</h2></div>
+<h3>Enable DHCP on the adapter</h3>
+<ol class="steps">
+<li><b>Win + R</b> → <code>ncpa.cpl</code> → Enter to open Network Connections.</li>
+<li>Right-click the adapter (e.g. <i>Ethernet 1</i>) → <b>Properties</b>.</li>
+<li>Select <b>Internet Protocol Version 4 (TCP/IPv4)</b> → <b>Properties</b>.</li>
+<li>Choose <b>Obtain an IP address automatically</b> and <b>Obtain DNS server address automatically</b>.</li>
+</ol>
+<pre class="cli">┌─────────────────────────────────────────────────────────────┐
+│ Internet Protocol Version 4 (TCP/IPv4) Properties           │
+├─────────────────────────────────────────────────────────────┤
+│  <u>(•) Obtain an IP address automatically</u>                     │
+│  ( ) Use the following IP address                           │
+│                                                             │
+│  <u>(•) Obtain DNS server address automatically</u>                │
+│  ( ) Use the following DNS server addresses                 │
+└─────────────────────────────────────────────────────────────┘</pre>
+<h3>Command line</h3>
+<pre class="cli">C:\&gt; <b>ipconfig /all</b>            <i>full detail incl. lease times and server</i>
+C:\&gt; <b>ipconfig /release</b>        <i>send DHCPRELEASE, drop the address</i>
+C:\&gt; <b>ipconfig /renew</b>          <i>run DORA again</i>
+C:\&gt; <b>ipconfig /flushdns</b>       <i>separate issue, but always the next question</i>
+
+PS&gt; <b>Get-NetIPConfiguration</b>
+PS&gt; <b>Get-NetIPAddress -AddressFamily IPv4</b></pre>
+<h3>Reading <code>ipconfig /all</code></h3>
+<pre class="cli">Ethernet adapter Ethernet 1:
+
+   Description . . . . . . . . . . . : Realtek PCIe GBE Family Controller
+   Physical Address. . . . . . . . . : 50-9A-4C-C5-C3-AD
+   <u>DHCP Enabled. . . . . . . . . . . : Yes</u>        <i>the OS is a client, good</i>
+   Autoconfiguration Enabled . . . . : Yes
+   <u>IPv4 Address. . . . . . . . . . . : 192.168.1.14(Preferred)</u>
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   <u>Lease Obtained. . . . . . . . . . : Saturday, August 22, 2026 1:54:58 PM</u>
+   <u>Lease Expires . . . . . . . . . . : Sunday, August 23, 2026 1:54:58 PM</u>
+   Default Gateway . . . . . . . . . : 192.168.1.1
+   <u>DHCP Server . . . . . . . . . . . : 192.168.1.1</u>   <i>who answered</i>
+   DNS Servers . . . . . . . . . . . : 192.168.1.1</pre>
+<div class="tbl"><table><thead><tr><th>Question</th><th>The line that answers it</th></tr></thead><tbody>
+<tr><td>Is this host even asking for DHCP?</td><td><b>DHCP Enabled: Yes</b>. If <i>No</i>, someone set a static address.</td></tr>
+<tr><td>Which server gave it this?</td><td><b>DHCP Server</b>. If it's an address you don't recognise, you have a <b>rogue server</b>.</td></tr>
+<tr><td>Is the lease healthy?</td><td><b>Lease Obtained / Expires</b>. An expiry in the past means renewal is failing.</td></tr>
+<tr><td>Did DHCP fail entirely?</td><td>An address in <b>169.254.x.x</b> with no gateway.</td></tr>
+<tr><td>Which port is this?</td><td><b>Physical Address</b> — match it against <code>show mac address-table</code> on the switch.</td></tr>
+</tbody></table></div>
+<div class="note"><p>In this sample the <b>DHCP Server and the Default Gateway are the same address</b> — the edge router is doing both jobs, exactly like the IOS server config earlier in this guide.</p></div>
+</section>
+
+    <section class="topic" id="client-macos" data-group="Client Side" data-tag="MACOS">
+  <div class="topic-head"><span class="eyebrow">Client Side</span><span class="tag">MACOS</span>
+    <h2>macOS — Configure, Verify, Reset</h2></div>
+<p><b>System Settings → Network →</b> select the interface <b>→ Details → TCP/IP → Configure IPv4: Using DHCP.</b></p>
+<pre class="cli">┌─────────────────────────────────────────────────────────────┐
+│ Network > Ethernet                                          │
+├─────────────────────────────────────────────────────────────┤
+│  Status: Connected                                          │
+│  <u>Configure IPv4: [ Using DHCP                          v]</u> │
+│      IP Address:  192.168.186.131                           │
+│     Subnet Mask:  255.255.255.0                             │
+│          Router:  192.168.186.2                             │
+└─────────────────────────────────────────────────────────────┘</pre>
+<pre class="cli">$ <b>ifconfig en0</b>
+en0: flags=8863&lt;UP,BROADCAST,SMART,RUNNING,SIMPLEX,MULTICAST&gt; mtu 1500
+	ether 00:0c:29:57:4f:95
+	inet6 fe80::144a:e7d1:5c77:ad60%en0 prefixlen 64 secured scopeid 0x7
+	<u>inet 192.168.186.131 netmask 0xffffff00</u> broadcast 192.168.186.255
+	media: autoselect (1000baseT &lt;full-duplex&gt;)
+	status: active
+
+<i>netmask 0xffffff00 = 255.255.255.0 = /24 — macOS prints masks in hex</i></pre>
+<pre class="cli">$ <b>ipconfig getpacket en0</b>      <i>the actual DHCP payload — best command on macOS</i>
+op = BOOTREPLY
+yiaddr = 192.168.186.131
+server_identifier (ip): 192.168.186.254
+lease_time (uint32): 0x15180
+router (ip_mult): {192.168.186.2}
+domain_name_server (ip_mult): {192.168.186.2}
+
+$ <b>sudo ipconfig set en0 NONE</b>   <i>release</i>
+$ <b>sudo ipconfig set en0 DHCP</b>   <i>renew</i>
+$ <b>netstat -rn | head</b>          <i>confirm the default route arrived</i>
+default            192.168.186.2      UGSc    en0</pre>
+<div class="note"><p><code>ipconfig getpacket en0</code> shows the raw option values the client received — the macOS equivalent of reading the Ack in Wireshark, without opening Wireshark.</p></div>
+</section>
+
+    <section class="topic" id="client-linux" data-group="Client Side" data-tag="LINUX">
+  <div class="topic-head"><span class="eyebrow">Client Side</span><span class="tag">LINUX</span>
+    <h2>Linux — Configure, Verify, Reset</h2></div>
+<pre class="cli"><i>NetworkManager (Ubuntu desktop, RHEL/Rocky)</i>
+$ <b>sudo nmcli connection modify "Wired connection 1" ipv4.method auto</b>
+$ <b>sudo nmcli connection up "Wired connection 1"</b>
+$ <b>nmcli device show eth0 | grep -E "IP4|DHCP"</b>
+
+<i>verify</i>
+$ <b>ip address show eth0</b>
+$ <b>ip route show</b>
+default via 10.10.10.1 dev eth0 proto dhcp metric 100
+
+<i>raw client (older / server distros)</i>
+$ <b>sudo dhclient -r eth0</b>      <i>release</i>
+$ <b>sudo dhclient -v eth0</b>      <i>renew, verbose — prints DORA live</i>
+DHCPDISCOVER on eth0 to 255.255.255.255 port 67
+DHCPOFFER of 10.10.10.11 from 10.10.20.10
+DHCPREQUEST for 10.10.10.11 on eth0 to 255.255.255.255 port 67
+DHCPACK of 10.10.10.11 from 10.10.20.10
+bound to 10.10.10.11 -- renewal in 41871 seconds.
+
+<i>netplan (Ubuntu server) — /etc/netplan/00-installer.yaml</i>
+network:
+  version: 2
+  ethernets:
+    eth0:
+      <b>dhcp4: true</b>
+$ <b>sudo netplan apply</b></pre>
+<div class="human"><p><code>dhclient -v</code> is the closest thing to watching DORA on television. Four lines, in order, naming the server — if the output stops after DHCPDISCOVER, nothing is answering and you're back to VLAN and helper checks.</p></div>
+</section>
+
+    <!-- ---------- GROUP: DHCP Security ---------- -->
+
+    <section class="topic" id="rogue-server" data-group="DHCP Security" data-tag="ATTACK">
+  <div class="topic-head"><span class="eyebrow">DHCP Security</span><span class="tag">ATTACK</span>
+    <h2>Rogue Servers and DHCP Starvation</h2></div>
+<p>DHCP has no authentication whatsoever. A client believes the <b>first Offer that arrives</b>, which makes two attacks trivially easy on an unprotected access layer.</p>
+<h3>Rogue server — man-in-the-middle</h3>
+<p>An attacker plugs in a laptop running a DHCP server on a user port. Being physically closer than the real server, it wins the race. It hands out valid addresses but sets <b>itself as the default gateway and DNS</b>. Every packet leaving the subnet now passes through the attacker before being forwarded on — the victim notices nothing.</p>
+<div class="human"><p>Someone puts on a hi-vis vest, stands at the door before the real receptionist arrives, and hands out visitor badges that say "all deliveries go through me." Everything still gets delivered, so nobody complains — it just gets read on the way.</p></div>
+<h3>DHCP starvation — denial of service</h3>
+<p>The attacker floods Discovers with thousands of <b>spoofed source MAC addresses</b>. The server hands out a lease per fake MAC until the pool is empty. Real users then get nothing — and if a rogue server is running alongside, it's the only one still answering.</p>
+<figure><svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="20" y="60" width="150" height="66" rx="7" fill="#152a3d" stroke="#ff6b6b" stroke-width="1.6"/>
+<text x="95" y="84" fill="#ff6b6b" font-size="10" font-weight="bold" text-anchor="middle">ATTACKER</text>
+<text x="95" y="100" fill="#8ba3b8" font-size="8" text-anchor="middle">10 000 spoofed MACs</text>
+<text x="95" y="114" fill="#8ba3b8" font-size="8" text-anchor="middle">flooding DISCOVERs</text>
+<line x1="170" y1="93" x2="290" y2="93" stroke="#ff6b6b" stroke-width="2"/>
+<rect x="290" y="56" width="150" height="74" rx="7" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.6"/>
+<text x="365" y="80" fill="#2ec4b6" font-size="10" font-weight="bold" text-anchor="middle">SW1</text>
+<text x="365" y="98" fill="#8ba3b8" font-size="8" text-anchor="middle">no snooping</text>
+<text x="365" y="112" fill="#8ba3b8" font-size="8" text-anchor="middle">no port security</text>
+<line x1="440" y1="93" x2="560" y2="93" stroke="#ff6b6b" stroke-width="2"/>
+<rect x="560" y="56" width="180" height="74" rx="7" fill="#152a3d" stroke="#ff6b6b" stroke-width="1.6"/>
+<text x="650" y="80" fill="#ff6b6b" font-size="10" font-weight="bold" text-anchor="middle">DHCP SERVER</text>
+<text x="650" y="98" fill="#8ba3b8" font-size="8" text-anchor="middle">254 addresses</text>
+<text x="650" y="113" fill="#ff6b6b" font-size="8.5" text-anchor="middle">pool exhausted in seconds</text>
+<rect x="20" y="160" width="720" height="66" rx="8" fill="#5bd68a" fill-opacity="0.06" stroke="#5bd68a" stroke-width="1.3"/>
+<text x="380" y="181" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">THE TWO-PART FIX</text>
+<text x="380" y="200" fill="#8ba3b8" font-size="8.5" text-anchor="middle">PORT SECURITY caps source MACs per port → the flood dies at the switch</text>
+<text x="380" y="216" fill="#8ba3b8" font-size="8.5" text-anchor="middle">DHCP SNOOPING drops server messages on untrusted ports → the rogue can never answer</text>
+</svg><figcaption>Starvation empties the pool; the rogue server fills the vacuum. The mitigations are complementary, not alternatives.</figcaption></figure>
+<div class="warn"><p>The two attacks are usually run <b>together</b>: starve the legitimate pool first so it can't answer, then be the only server that responds. Deploying only one countermeasure leaves half the attack working.</p></div>
+</section>
+
+    <section class="topic" id="dhcp-snooping" data-group="DHCP Security" data-tag="MITIGATION">
+  <div class="topic-head"><span class="eyebrow">DHCP Security</span><span class="tag">MITIGATION</span>
+    <h2>DHCP Snooping — Trusted and Untrusted Ports</h2></div>
+<p><b>DHCP snooping</b> makes the switch inspect DHCP traffic and classify every port. On an <b>untrusted</b> port, server-sourced messages (OFFER, ACK, NAK) are <b>dropped</b>. Only ports you explicitly <b>trust</b> may carry them.</p>
+<figure><svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,Menlo,monospace">
+<rect x="270" y="14" width="220" height="44" rx="6" fill="#152a3d" stroke="#5bd68a" stroke-width="1.6"/>
+<text x="380" y="33" fill="#5bd68a" font-size="10" font-weight="bold" text-anchor="middle">LEGITIMATE DHCP SERVER</text>
+<text x="380" y="49" fill="#8ba3b8" font-size="8" text-anchor="middle">reached via the uplink</text>
+<line x1="380" y1="58" x2="380" y2="100" stroke="#5bd68a" stroke-width="2.4"/>
+<rect x="392" y="66" width="220" height="26" rx="5" fill="#5bd68a" fill-opacity="0.1" stroke="#5bd68a" stroke-width="1.2"/>
+<text x="502" y="83" fill="#5bd68a" font-size="8.5" text-anchor="middle">G0/1 · TRUSTED · offers allowed</text>
+<rect x="230" y="100" width="300" height="66" rx="8" fill="#2ec4b6" fill-opacity="0.06" stroke="#2ec4b6" stroke-width="1.8"/>
+<text x="380" y="124" fill="#2ec4b6" font-size="12" font-weight="bold" text-anchor="middle">SW1 · ip dhcp snooping</text>
+<text x="380" y="141" fill="#8ba3b8" font-size="8.5" text-anchor="middle">vlan 10,20,30 · builds the binding table</text>
+<text x="380" y="156" fill="#8ba3b8" font-size="8" text-anchor="middle">MAC · IP · lease · VLAN · port</text>
+<line x1="300" y1="166" x2="170" y2="212" stroke="#1f3b52" stroke-width="1.4"/>
+<line x1="460" y1="166" x2="590" y2="212" stroke="#1f3b52" stroke-width="1.4"/>
+<rect x="80" y="212" width="180" height="66" rx="7" fill="#152a3d" stroke="#8ba3b8" stroke-width="1.4"/>
+<text x="170" y="233" fill="#e4edf4" font-size="9.5" font-weight="bold" text-anchor="middle">PC1 · Fa0/1</text>
+<text x="170" y="249" fill="#ffb703" font-size="8.5" text-anchor="middle">UNTRUSTED (default)</text>
+<text x="170" y="264" fill="#8ba3b8" font-size="8" text-anchor="middle">discovers/requests OK</text>
+<rect x="500" y="212" width="180" height="66" rx="7" fill="#152a3d" stroke="#ff6b6b" stroke-width="1.6"/>
+<text x="590" y="233" fill="#ff6b6b" font-size="9.5" font-weight="bold" text-anchor="middle">ROGUE · Fa0/8</text>
+<text x="590" y="249" fill="#ffb703" font-size="8.5" text-anchor="middle">UNTRUSTED (default)</text>
+<text x="590" y="264" fill="#ff6b6b" font-size="8.5" text-anchor="middle">its OFFER is dropped</text>
+<g stroke="#ff6b6b" stroke-width="2.2"><line x1="516" y1="178" x2="536" y2="198"/><line x1="536" y1="178" x2="516" y2="198"/></g>
+</svg><figcaption>Every port is untrusted until you say otherwise. Trust only the uplink toward the real server.</figcaption></figure>
+<pre class="cli">SW1(config)# <b>ip dhcp snooping</b>                       <i>global on</i>
+SW1(config)# <b>ip dhcp snooping vlan 10,20,30</b>          <i>and per-VLAN — both required</i>
+SW1(config)# <b>no ip dhcp snooping information option</b>  <i>usually needed, see Option 82</i>
+!
+SW1(config)# <b>interface GigabitEthernet0/1</b>            <i>uplink toward the real server</i>
+SW1(config-if)# <b>ip dhcp snooping trust</b>
+!
+SW1(config)# <b>interface range FastEthernet0/1 - 24</b>    <i>user ports stay untrusted</i>
+SW1(config-if-range)# <b>ip dhcp snooping limit rate 10</b>  <i>packets/sec — kills starvation floods</i></pre>
+<div class="tbl"><table><thead><tr><th>Port type</th><th>Trust setting</th><th>Behaviour</th></tr></thead><tbody>
+<tr><td>User access port</td><td><b>Untrusted</b> (default)</td><td>Client messages pass. Any OFFER/ACK/NAK arriving here is dropped and logged.</td></tr>
+<tr><td>Uplink to distribution / server</td><td><b>Trusted</b></td><td>Server messages allowed through. This is the only path an Offer may take.</td></tr>
+<tr><td>Switch-to-switch trunk</td><td><b>Trusted</b></td><td>Trust the whole path back to the server, or offers die at the second hop.</td></tr>
+</tbody></table></div>
+<h3>The binding table — the real prize</h3>
+<pre class="cli">SW1# <b>show ip dhcp snooping binding</b>
+MacAddress          IpAddress       Lease(sec)  Type           VLAN  Interface
+------------------  --------------  ----------  -------------  ----  --------------
+00:0C:29:B7:10:F4   10.10.10.11     84233       dhcp-snooping   10   FastEthernet0/1
+00:0C:29:33:88:AC   10.10.10.12     84102       dhcp-snooping   10   FastEthernet0/2
+
+SW1# <b>show ip dhcp snooping</b>
+Switch DHCP snooping is <u>enabled</u>
+DHCP snooping is configured on following VLANs: <u>10,20,30</u>
+Interface              Trusted   Rate limit (pps)
+GigabitEthernet0/1     <u>yes</u>       unlimited
+FastEthernet0/1        no        10</pre>
+<div class="note"><p>The binding table is the foundation for <b>Dynamic ARP Inspection</b> and <b>IP Source Guard</b>. DAI validates ARP replies against it, and IPSG drops traffic whose source IP doesn't match the lease on that port. Turning on snooping is the prerequisite for both — which is why it's step one of access-layer hardening.</p></div>
+<div class="warn"><p>Snooping needs <b>both</b> the global command and the per-VLAN command. Enable only the global one and nothing is inspected; enable only the VLAN one and it does nothing. Also, a trusted path must be continuous — one untrusted trunk in the middle silently blackholes every Offer downstream of it.</p></div>
+</section>
+
+    <!-- ---------- GROUP: DHCPv6 ---------- -->
+
+    <section class="topic" id="dhcpv6" data-group="DHCPv6" data-tag="IPv6">
+  <div class="topic-head"><span class="eyebrow">DHCPv6</span><span class="tag">IPv6</span>
+    <h2>DHCPv6 — Stateless, Stateful and SLAAC</h2></div>
+<p>IPv6 hosts have three ways to get addressed, and the <b>router advertisement (RA)</b> flags decide which. This is a guaranteed CCNA question.</p>
+<div class="tbl"><table><thead><tr><th>Method</th><th>Address from</th><th>DNS / other from</th><th>RA flags</th></tr></thead><tbody>
+<tr><td><b>SLAAC</b></td><td>Host builds it from the RA prefix (EUI-64 or random)</td><td>Nothing — or DNS in the RA itself</td><td>A=1, M=0, O=0</td></tr>
+<tr><td><b>Stateless DHCPv6</b></td><td>SLAAC (still the host's own work)</td><td><b>DHCPv6 server</b> — DNS, domain</td><td>A=1, M=0, <b>O=1</b></td></tr>
+<tr><td><b>Stateful DHCPv6</b></td><td><b>DHCPv6 server</b> — like IPv4 DHCP</td><td>DHCPv6 server</td><td><b>M=1</b></td></tr>
+</tbody></table></div>
+<div class="human"><p>SLAAC is being told the street name and picking your own house number. Stateless DHCPv6 is picking your own number but ringing the council to ask which school and bin day you're on. Stateful is the council assigning you the house, the number and everything else — the way IPv4 always did it.</p></div>
+<h3>Messages — SARR, not DORA</h3>
+<div class="tbl"><table><thead><tr><th>Step</th><th>IPv6 message</th><th>IPv4 equivalent</th></tr></thead><tbody>
+<tr><td>1</td><td><b>SOLICIT</b> → ff02::1:2</td><td>Discover</td></tr>
+<tr><td>2</td><td><b>ADVERTISE</b></td><td>Offer</td></tr>
+<tr><td>3</td><td><b>REQUEST</b></td><td>Request</td></tr>
+<tr><td>4</td><td><b>REPLY</b></td><td>Ack</td></tr>
+</tbody></table></div>
+<div class="tbl"><table><thead><tr><th>Item</th><th>IPv4</th><th>IPv6</th></tr></thead><tbody>
+<tr><td>Client port</td><td>UDP 68</td><td><b>UDP 546</b></td></tr>
+<tr><td>Server port</td><td>UDP 67</td><td><b>UDP 547</b></td></tr>
+<tr><td>Destination</td><td>255.255.255.255 broadcast</td><td><b>ff02::1:2</b> multicast (all DHCP servers and relay agents)</td></tr>
+<tr><td>Client identity</td><td>MAC (chaddr)</td><td><b>DUID</b> + IAID</td></tr>
+</tbody></table></div>
+<h3>Cisco configuration</h3>
+<pre class="cli"><i>--- STATELESS: SLAAC for the address, DHCPv6 for DNS only ---</i>
+R1(config)# <b>ipv6 unicast-routing</b>
+R1(config)# <b>ipv6 dhcp pool STATELESS-POOL</b>
+R1(config-dhcpv6)# <b>dns-server 2001:db8:acad:20::10</b>
+R1(config-dhcpv6)# <b>domain-name cyberjay.lab</b>
+!
+R1(config)# <b>interface GigabitEthernet0/1</b>
+R1(config-if)# <b>ipv6 address 2001:db8:acad:10::1/64</b>
+R1(config-if)# <b>ipv6 dhcp server STATELESS-POOL</b>
+R1(config-if)# <b>ipv6 nd other-config-flag</b>        <i>sets O=1 → "ask DHCPv6 for the extras"</i>
+
+<i>--- STATEFUL: DHCPv6 assigns the address too ---</i>
+R1(config)# <b>ipv6 dhcp pool STATEFUL-POOL</b>
+R1(config-dhcpv6)# <b>address prefix 2001:db8:acad:10::/64</b>
+R1(config-dhcpv6)# <b>dns-server 2001:db8:acad:20::10</b>
+!
+R1(config-if)# <b>ipv6 dhcp server STATEFUL-POOL</b>
+R1(config-if)# <b>ipv6 nd managed-config-flag</b>      <i>sets M=1 → "get your address from DHCPv6"</i>
+R1(config-if)# <b>ipv6 nd prefix default no-autoconfig</b>  <i>A=0, stop hosts self-building</i>
+
+<i>--- RELAY: the IPv6 ip helper-address ---</i>
+R1(config-if)# <b>ipv6 dhcp relay destination 2001:db8:acad:20::100</b>
+
+<i>--- VERIFY ---</i>
+R1# <b>show ipv6 dhcp pool</b>
+R1# <b>show ipv6 dhcp binding</b>
+R1# <b>show ipv6 interface GigabitEthernet0/1</b>   <i>shows the ND flag states</i></pre>
+<div class="warn"><p>Two flag traps. <b>Stateful DHCPv6 does not supply a default gateway</b> — the gateway always comes from the RA, never from DHCPv6, so a router advertising RAs is mandatory either way. And leaving <b>A=1</b> while enabling stateful means hosts end up with <i>both</i> a SLAAC address and a DHCPv6 address at once.</p></div>
+</section>
+
+    <!-- ---------- GROUP: Field Reference ---------- -->
+
+    <section class="topic" id="symptom-index" data-group="Field Reference" data-tag="SYMPTOM INDEX">
+  <div class="topic-head"><span class="eyebrow">Field Reference</span><span class="tag">SYMPTOM INDEX</span>
+    <h2>Symptom → Cause → Command</h2></div>
+<p>Every DHCP failure mode in this guide, indexed by <b>what the user reports</b> rather than by protocol stage. Start here at 2am.</p>
+<h3>Client gets no address at all</h3>
+<div class="tbl"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Check</th></tr></thead><tbody>
+<tr><td>Host has 169.254.x.x, everyone else on the switch is fine</td><td><b>Port in the wrong VLAN</b> — the Discover lands in a broadcast domain with no server or helper.</td><td><code>show vlan brief</code></td></tr>
+<tr><td>Whole VLAN gets nothing, server is up</td><td><b>Missing <code>ip helper-address</code></b> on the SVI or router interface for that subnet.</td><td><code>show ip interface vlan 10 | include Helper</code></td></tr>
+<tr><td>Address only after ~30 s, or never at boot</td><td><b>PortFast missing</b> — STP listening/learning outlasts the DORA timeout.</td><td><code>show running-config interface fa0/4</code></td></tr>
+<tr><td>Broke the same day snooping was enabled</td><td><b>Option 82 insertion</b> with giaddr 0.0.0.0, dropped by the relay/server.</td><td><code>no ip dhcp snooping information option</code></td></tr>
+<tr><td>Some ports work, one doesn't, same VLAN</td><td><b>Untrusted-port drop</b> or rate limit tripped, or the port is err-disabled.</td><td><code>show ip dhcp snooping</code>, <code>show interfaces status</code></td></tr>
+<tr><td>Nobody in the building gets an address</td><td><b>Pool exhausted</b> or <b>starvation attack</b>.</td><td><code>show ip dhcp pool</code> — leased vs total</td></tr>
+<tr><td>Discover counter stays 0 on the server</td><td>The request never arrived — Layer 2, VLAN, trunk or relay problem, <b>not</b> the pool.</td><td><code>show ip dhcp server statistics</code></td></tr>
+</tbody></table></div>
+<h3>Client gets the wrong address</h3>
+<div class="tbl"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Check</th></tr></thead><tbody>
+<tr><td>Address from a completely different subnet</td><td><b>Rogue DHCP server</b> on the segment.</td><td><code>ipconfig /all</code> → does the <b>DHCP Server</b> field match your real server?</td></tr>
+<tr><td>Branch users get HQ addresses</td><td><b>Wrong giaddr</b>, or the server has no scope matching the branch subnet so it fell through.</td><td>Capture at the server: check giaddr; verify the remote scope's <code>network</code> statement</td></tr>
+<tr><td>Address correct, gateway wrong</td><td><code>default-router</code> in the remote scope points at the <b>server's</b> subnet instead of the branch's local router.</td><td><code>show running-config | section ip dhcp pool</code></td></tr>
+<tr><td>Duplicate address on the network</td><td><b>Static IP configured inside the dynamic range.</b></td><td><code>show ip dhcp conflict</code>, then extend the exclusions</td></tr>
+<tr><td>Router leased out the gateway address</td><td><code>ip dhcp excluded-address</code> missing or typed inside the pool where it's rejected.</td><td><code>show running-config | include excluded</code></td></tr>
+</tbody></table></div>
+<h3>Relay and WAN problems</h3>
+<div class="tbl"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Check</th></tr></thead><tbody>
+<tr><td>Helper configured, still nothing</td><td>Helper on the <b>server-facing</b> interface instead of the client-facing one.</td><td><code>show ip interface brief</code> then check the helper is on the client subnet's interface</td></tr>
+<tr><td>Discover reaches the server, no reply reaches the client</td><td><b>No return route</b> to the client subnet at the HQ/server side.</td><td><code>show ip route 192.168.10.0</code> on R-HQ1 and on the server</td></tr>
+<tr><td>Relay works for one VLAN, not another</td><td>Helper configured on only one SVI. It is <b>per-interface</b>, not global.</td><td><code>show running-config | include helper</code></td></tr>
+<tr><td>Bindings missing on the relay router</td><td>Not a fault. <b>Relays hold no bindings</b> — they're on the server.</td><td>Look on the server, not the relay</td></tr>
+<tr><td>WAN link busy with odd broadcast traffic</td><td>Helper is also relaying <b>NetBIOS 137/138</b> and five other protocols.</td><td><code>show ip forward-protocol</code>, then <code>no ip forward-protocol udp 137</code></td></tr>
+</tbody></table></div>
+<h3>Lease and renewal problems</h3>
+<div class="tbl"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Check</th></tr></thead><tbody>
+<tr><td>Host drops off the network at a regular interval</td><td><b>Renewal failing</b> — it survives to expiry then loses everything.</td><td><code>ipconfig /all</code> lease times; server reachability at T1</td></tr>
+<tr><td>Client gets NAK after moving location</td><td>Requesting its <b>old subnet's address</b> in a new subnet. Normal and self-correcting.</td><td><code>ipconfig /release</code> then <code>/renew</code></td></tr>
+<tr><td>Addresses run out on guest wifi every afternoon</td><td><b>Lease far too long</b> for a transient population.</td><td>Shorten to <code>lease 0 2 0</code></td></tr>
+<tr><td>Router's WAN address gone after ISP maintenance</td><td>Lease expired while the ISP server was unreachable.</td><td><code>show dhcp lease</code> → state should be <b>Bound</b>; <code>renew dhcp fa0/0</code></td></tr>
+</tbody></table></div>
+<div class="note"><p>Notice how many rows collapse into <b>three commands</b>. <code>show ip dhcp server statistics</code> tells you whether the request arrived, <code>show ip interface … | include Helper</code> tells you whether the relay exists, and <code>show vlan brief</code> tells you whether the client was ever in the right broadcast domain. Run all three before forming a theory.</p></div>
+</section>
+
+    <section class="topic" id="command-order" data-group="Field Reference" data-tag="COMMAND ORDER">
+  <div class="topic-head"><span class="eyebrow">Field Reference</span><span class="tag">COMMAND ORDER</span>
+    <h2>The Order That Works</h2></div>
+<h3>Building an IOS DHCP server</h3>
+<pre class="cli"><b>1.</b> ip dhcp excluded-address 10.10.10.1 10.10.10.10   <i>GLOBAL, and do it first</i>
+<b>2.</b> ip dhcp pool NAME
+<b>3.</b>   network 10.10.10.0 255.255.255.0
+<b>4.</b>   default-router 10.10.10.1
+<b>5.</b>   dns-server 10.10.20.10
+<b>6.</b>   domain-name cyberjay.lab
+<b>7.</b>   lease 0 8 0
+<b>8.</b> interface must already have an IP in that subnet, or be reachable via a relay</pre>
+<h3>Building a relay</h3>
+<pre class="cli"><b>1.</b> confirm routing to the server first — ping it sourced from the client-side interface
+<b>2.</b> interface &lt;client-facing&gt;
+<b>3.</b>   ip helper-address &lt;server&gt;
+<b>4.</b> confirm the server has a scope matching the CLIENT subnet
+<b>5.</b> confirm the server side has a route back to the CLIENT subnet</pre>
+<h3>Troubleshooting sequence</h3>
+<ol class="steps">
+<li><b>Client</b> — <code>ipconfig /all</code>. 169.254 = nothing answered. A strange DHCP Server field = rogue.</li>
+<li><b>Switch</b> — <code>show vlan brief</code> and <code>show mac address-table</code>. Is the port in the VLAN you think, and is the host actually transmitting?</li>
+<li><b>Relay</b> — <code>show ip interface vlan X | include Helper</code>. Present, and pointing at a reachable address?</li>
+<li><b>Routing</b> — <code>ping &lt;server&gt; source &lt;client-side interface&gt;</code> from the relay. This tests the exact return path.</li>
+<li><b>Server</b> — <code>show ip dhcp server statistics</code>. Discovers arriving? Offers going out?</li>
+<li><b>Pool</b> — <code>show ip dhcp pool</code> and <code>show ip dhcp binding</code>. Space left? Correct scope matched?</li>
+<li><b>Security</b> — <code>show ip dhcp snooping</code>. Correct ports trusted, rate limits not tripping?</li>
+</ol>
+</section>
+
+    <section class="topic" id="disruptive" data-group="Field Reference" data-tag="KNOW BEFORE YOU TYPE">
+  <div class="topic-head"><span class="eyebrow">Field Reference</span><span class="tag">KNOW BEFORE YOU TYPE</span>
+    <h2>Commands That Bite</h2></div>
+<div class="tbl"><table><thead><tr><th>Command</th><th>What actually happens</th></tr></thead><tbody>
+<tr><td>clear ip dhcp binding *</td><td>Wipes every lease. Clients keep their addresses until T1, then get NAK'd and re-DORA. Looks harmless for hours, then a wave of reconnects.</td></tr>
+<tr><td>no service dhcp</td><td>Disables the DHCP server <b>and relay</b> function entirely on that router.</td></tr>
+<tr><td>ip dhcp snooping</td><td>Every port becomes untrusted instantly. Forget to trust the uplink and the whole switch stops getting addresses.</td></tr>
+<tr><td>ip dhcp snooping limit rate</td><td>Exceeding it <b>err-disables the port</b>. Set it too low on a trunk and the uplink drops.</td></tr>
+<tr><td>network (in a pool)</td><td>Changing the mask silently resizes the pool and can strand existing bindings.</td></tr>
+<tr><td>ip address dhcp</td><td>Wipes any static address on that interface immediately. On a remote WAN link this ends your session.</td></tr>
+<tr><td>release dhcp &lt;int&gt;</td><td>Drops the WAN lease on an edge router — the branch is offline until the renew completes.</td></tr>
+</tbody></table></div>
+</section>
+
+    <section class="topic" id="debug" data-group="Field Reference" data-tag="DEBUG">
+  <div class="topic-head"><span class="eyebrow">Field Reference</span><span class="tag">DEBUG</span>
+    <h2>Debug and Capture</h2></div>
+<pre class="cli">R1# <b>debug ip dhcp server events</b>      <i>pool selection, lease grants, expiry</i>
+R1# <b>debug ip dhcp server packet</b>      <i>every DORA packet — verbose, use with care</i>
+R1# <b>debug ip dhcp server packet detail</b>
+R1# <b>undebug all</b>
+
+<i>typical successful relay, seen from the server</i>
+DHCPD: DHCPDISCOVER received from client 0100.0c29.b710.f4 <u>through relay 10.10.10.1</u>.
+DHCPD: <u>using received relay info</u>.
+DHCPD: Sending DHCPOFFER to client 0100.0c29.b710.f4 (10.10.10.11).
+DHCPD: DHCPREQUEST received from client 0100.0c29.b710.f4.
+DHCPD: Sending DHCPACK to client 0100.0c29.b710.f4 (10.10.10.11).
+
+<i>the failure you want to recognise instantly</i>
+DHCPD: <u>there is no address pool for 10.10.99.1</u>.
+<i>&lt;- giaddr arrived fine; the server simply has no scope for that subnet</i></pre>
+<h3>Wireshark filters</h3>
+<pre class="cli"><b>dhcp</b>                                <i>all DHCP (was 'bootp' pre-3.0)</i>
+<b>dhcp.option.dhcp == 1</b>                <i>Discovers only</i>
+<b>dhcp.option.dhcp == 6</b>                <i>NAKs — find the rejections</i>
+<b>dhcp.hw.mac_addr == 00:0c:29:b7:10:f4</b> <i>follow one client end to end</i>
+<b>dhcp.ip.relay != 0.0.0.0</b>             <i>only relayed requests — verify giaddr</i>
+<b>udp.port == 67 || udp.port == 68</b>
+<b>udp.port == 546 || udp.port == 547</b>    <i>DHCPv6</i></pre>
+<div class="note"><p>Capture <b>at the server</b> when you suspect a relay problem and <b>at the client access port</b> when you suspect a rogue. Capturing in the middle tells you the least.</p></div>
+</section>
+
+    <section class="topic" id="exam-gotchas" data-group="Field Reference" data-tag="EXAM">
+  <div class="topic-head"><span class="eyebrow">Field Reference</span><span class="tag">EXAM</span>
+    <h2>Exam Gotchas — Rapid Fire</h2></div>
+<div class="tbl"><table><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Which DORA messages are broadcast?</td><td><b>Discover, Request</b> always; Offer and Ack may be either, depending on the broadcast flag.</td></tr>
+<tr><td>Why is Request broadcast?</td><td>So <b>non-selected servers release</b> the addresses they reserved.</td></tr>
+<tr><td>Ports?</td><td>Client <b>68</b>, server <b>67</b>. IPv6: client <b>546</b>, server <b>547</b>.</td></tr>
+<tr><td>Where does <code>ip dhcp excluded-address</code> go?</td><td><b>Global config</b>, never inside the pool.</td></tr>
+<tr><td>Where does <code>ip helper-address</code> go?</td><td>On the <b>client-facing</b> interface or SVI.</td></tr>
+<tr><td>What does giaddr do?</td><td>Tells the server <b>which scope</b> to lease from.</td></tr>
+<tr><td>Default lease on IOS?</td><td><b>1 day.</b> T1 at 50%, T2 at 87.5%.</td></tr>
+<tr><td>Renewal at T1 — broadcast or unicast?</td><td><b>Unicast</b> to the original server. Rebind at T2 is broadcast.</td></tr>
+<tr><td>169.254.x.x means?</td><td><b>APIPA</b> — no server answered. Mask 255.255.0.0, no gateway.</td></tr>
+<tr><td>Router leasing its WAN address?</td><td><code>ip address dhcp</code>, verify with <code>show dhcp lease</code>; Method column shows <b>DHCP</b>.</td></tr>
+<tr><td>Which option carries the TFTP server for phones?</td><td><b>150</b> (Cisco, IP) or <b>66</b> (name).</td></tr>
+<tr><td>Which option points APs at a WLC?</td><td><b>43</b>, vendor-specific.</td></tr>
+<tr><td>Default snooping trust state?</td><td><b>Untrusted</b> on every port. Trust the uplink manually.</td></tr>
+<tr><td>Stateful vs stateless DHCPv6?</td><td><b>M=1</b> stateful (address from server); <b>O=1</b> stateless (address from SLAAC, options from server).</td></tr>
+<tr><td>Does DHCPv6 supply the default gateway?</td><td><b>No.</b> The gateway always comes from the RA.</td></tr>
+</tbody></table></div>
+</section>
+
+    <section class="topic" id="references" data-group="Field Reference" data-tag="SOURCES">
+  <div class="topic-head"><span class="eyebrow">Field Reference</span><span class="tag">SOURCES</span>
+    <h2>Standards and Further Reading</h2></div>
+<div class="tbl"><table><thead><tr><th>Reference</th><th>Covers</th></tr></thead><tbody>
+<tr><td>RFC 2131</td><td>DHCP itself — DORA, message types, state machine, T1/T2.</td></tr>
+<tr><td>RFC 2132</td><td>DHCP options and BOOTP vendor extensions — the option number list.</td></tr>
+<tr><td>RFC 951</td><td>BOOTP — where the packet format and field names come from.</td></tr>
+<tr><td>RFC 3046</td><td>Relay Agent Information Option — option 82.</td></tr>
+<tr><td>RFC 3927</td><td>IPv4 link-local addressing — 169.254.0.0/16 (APIPA).</td></tr>
+<tr><td>RFC 8415</td><td>DHCPv6, consolidating the earlier RFC 3315.</td></tr>
+<tr><td>RFC 4862</td><td>IPv6 SLAAC — the stateless autoconfiguration half of the picture.</td></tr>
+<tr><td>Cisco IP Addressing Services Config Guide</td><td>IOS DHCP server, relay and client command reference.</td></tr>
+<tr><td>Cisco Catalyst Security Config Guide</td><td>DHCP snooping, DAI, IP Source Guard.</td></tr>
+</tbody></table></div>
+<div class="note"><p>CCNA 200-301 maps this material to <b>2.x</b> (describe DHCP relay, configure and verify DHCP client and relay), <b>4.6</b> (configure and verify DHCP client and relay), <b>4.3</b> (DHCP within IPv4/IPv6 addressing) and <b>5.7</b> (DHCP snooping as a Layer 2 mitigation).</p></div>
+</section>
+
+    <div id="empty">No topic matches that search.</div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const topics=[...document.querySelectorAll('section.topic')];
+  const nav=document.getElementById('nav');
+  const search=document.getElementById('search');
+  const count=document.getElementById('count');
+  const empty=document.getElementById('empty');
+
+  const groups=new Map();
+  topics.forEach(t=>{
+    const g=t.dataset.group||'Other';
+    if(!groups.has(g)) groups.set(g,[]);
+    groups.get(g).push(t);
+  });
+  groups.forEach((items,g)=>{
+    const h=document.createElement('h4'); h.textContent=g; nav.appendChild(h);
+    items.forEach(t=>{
+      const a=document.createElement('a');
+      a.href='#'+t.id;
+      a.textContent=t.querySelector('h2').textContent;
+      a.dataset.for=t.id;
+      nav.appendChild(a);
+    });
+  });
+  const links=[...nav.querySelectorAll('a')];
+
+  const cache=topics.map(t=>({el:t,text:(t.dataset.group+' '+(t.dataset.tag||'')+' '+t.textContent).toLowerCase()}));
+  function clearMarks(el){
+    el.querySelectorAll('mark').forEach(m=>{
+      const p=m.parentNode; p.replaceChild(document.createTextNode(m.textContent),m); p.normalize();
+    });
+  }
+  function highlight(el,q){
+    const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{
+      acceptNode:n=>n.parentNode.closest('svg,script,style')?NodeFilter.FILTER_REJECT
+        :(n.nodeValue.toLowerCase().includes(q)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT)});
+    const hits=[]; while(walk.nextNode()) hits.push(walk.currentNode);
+    hits.slice(0,120).forEach(n=>{
+      const i=n.nodeValue.toLowerCase().indexOf(q); if(i<0) return;
+      const after=n.splitText(i); after.splitText(q.length);
+      const m=document.createElement('mark'); m.textContent=after.nodeValue;
+      after.parentNode.replaceChild(m,after);
+    });
+  }
+  function run(){
+    const q=search.value.trim().toLowerCase();
+    let shown=0;
+    cache.forEach(({el,text})=>{
+      clearMarks(el);
+      const hit=!q||text.includes(q);
+      el.classList.toggle('hidden',!hit);
+      if(hit){ shown++; if(q) highlight(el,q); }
+    });
+    links.forEach(a=>{
+      const t=document.getElementById(a.dataset.for);
+      a.classList.toggle('hidden',t.classList.contains('hidden'));
+    });
+    nav.querySelectorAll('h4').forEach(h=>{
+      let n=h.nextElementSibling,any=false;
+      while(n&&n.tagName==='A'){ if(!n.classList.contains('hidden')) any=true; n=n.nextElementSibling; }
+      h.classList.toggle('hidden',!any);
+    });
+    empty.style.display=shown?'none':'block';
+    count.textContent=q?shown+' / '+topics.length:topics.length+' topics';
+  }
+  search.addEventListener('input',run);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&document.activeElement!==search){e.preventDefault();search.focus();}
+    if(e.key==='Escape'&&document.activeElement===search){search.value='';run();search.blur();}
+  });
+  run();
+
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(en=>{
+      if(en.isIntersecting){
+        links.forEach(a=>a.classList.toggle('active',a.dataset.for===en.target.id));
+      }
+    });
+  },{rootMargin:'-70px 0px -75% 0px'});
+  topics.forEach(t=>obs.observe(t));
+
+  const btn=document.getElementById('menubtn');
+  btn.addEventListener('click',()=>nav.classList.toggle('open'));
+  nav.addEventListener('click',e=>{ if(e.target.tagName==='A') nav.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>
